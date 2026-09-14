@@ -15,7 +15,6 @@ import { ChargeStrengthSRangeEffect } from '@src/services/simulation-service/tea
 import { ChargeStrengthSStockpileEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/charge-strength-s/charge-strength-s-stockpile-effect.js';
 import { CookingAdvanceSMysticalFireEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/cooking-advance-s/cooking-advance-s-mystical-fire-effect.js';
 import { CookingAssistSBulkUpEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/cooking-assist-s/cooking-assist-s-bulk-up-effect.js';
-import { CookingAssistSEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/cooking-assist-s/cooking-assist-s-effect.js';
 import { CookingPowerUpSEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/cooking-power-up-s/cooking-power-up-s-effect.js';
 import { CookingPowerUpSMinusEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/cooking-power-up-s/cooking-power-up-s-minus-effect.js';
 import { DreamShardMagnetSAuraSphereEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/dream-shard-magnet-s/dream-shard-magnet-s-aura-sphere-effect.js';
@@ -44,7 +43,6 @@ import {
 } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/ingredient-magnet-s/ingredient-magnet-s-plus-effect.js';
 import { IngredientMagnetSPresentEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/ingredient-magnet-s/ingredient-magnet-s-present-effect.js';
 import { MetronomeEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/metronome/metronome-effect.js';
-import { SkillCopyEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/skill-copy/skill-copy-effect.js';
 import { SkillCopyMimicEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/skill-copy/skill-copy-mimic-effect.js';
 import { SkillCopyTransformEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/skill-copy/skill-copy-transform-effect.js';
 import { TastyChanceSEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/tasty-chance-s/tasty-chance-s-effect.js';
@@ -65,7 +63,6 @@ import {
   ChargeStrengthSRange,
   ChargeStrengthSStockpile,
   CookingAdvanceSMysticalFire,
-  CookingAssistS,
   CookingAssistSBulkUp,
   CookingPowerUpS,
   CookingPowerUpSMinus,
@@ -93,7 +90,6 @@ import {
   IngredientMagnetSPresent,
   mainskillUnits,
   Metronome,
-  SkillCopy,
   SkillCopyMimic,
   SkillCopyTransform,
   TastyChanceS,
@@ -135,7 +131,6 @@ export class SkillState {
       [ChargeStrengthSRange, new ChargeStrengthSRangeEffect()],
       [ChargeStrengthSStockpile, new ChargeStrengthSStockpileEffect()],
       [CookingAdvanceSMysticalFire, new CookingAdvanceSMysticalFireEffect()],
-      [CookingAssistS, new CookingAssistSEffect()],
       [CookingAssistSBulkUp, new CookingAssistSBulkUpEffect()],
       [CookingPowerUpS, new CookingPowerUpSEffect()],
       [CookingPowerUpSMinus, new CookingPowerUpSMinusEffect()],
@@ -161,7 +156,6 @@ export class SkillState {
       [IngredientDrawSHyperCutter, new IngredientDrawSHyperCutterEffect()],
       [IngredientDrawSSuperLuck, new IngredientDrawSSuperLuckEffect()],
       [Metronome, new MetronomeEffect()],
-      [SkillCopy, new SkillCopyEffect()],
       [SkillCopyMimic, new SkillCopyMimicEffect()],
       [SkillCopyTransform, new SkillCopyTransformEffect()],
       [TastyChanceS, new TastyChanceSEffect()],
