@@ -1,3 +1,10 @@
+## [2.74.6](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.5...v2.74.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* **frontend:** filter Pokebox search by rolled instance ingredients ([ba9d738](https://github.com/nerolis-lab/nerolis-lab/commit/ba9d7382376ff39d63a73889dc255aebff3b5e1d))
+
 ## [2.74.5](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.4...v2.74.5) (2026-11-30)
 
 ## [2.74.4](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.3...v2.74.4) (2026-11-30)
