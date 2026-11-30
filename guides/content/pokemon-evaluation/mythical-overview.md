@@ -50,4 +50,4 @@ Master Biscuits are expensive and inefficient when it comes to Sleep Points spen
 For these reasons, it is not recommended to buy or use Master Biscuits on Mythical Pokémon.
 
 > [!IMPORTANT] Further reading
-> Check out [Currency Management > Sleep Points](../../resource-management/currency-management#sleep-points) to learn more about Sleep Point usage and Master Biscuits.
+> Check out [Currency Management > Sleep Points](../route-01/currency-management#sleep-points) to learn more about Sleep Point usage and Master Biscuits.
