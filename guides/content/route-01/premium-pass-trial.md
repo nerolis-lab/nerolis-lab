@@ -2,7 +2,7 @@
 title: Premium Pass Trial
 fullTitle: Premium Pass Trial
 author: Example, Contributor
-order: 30
+order: 90
 ---
 
 All players receive a free 14-day no-cost trial for Premium Pass. With proper planning, you can maximize the value received from this trial.
@@ -18,10 +18,10 @@ Its benefits include:
 - Monthly gift of 1,000 Sleep Points and a Good-Camp Ticket
 - Access to the Premium Exchange alongside the Regular Exchange
   - Contains some items not available in the Regular Exchange (notably Sub Skill Seed and Great Biscuits) and others that are discounted (notably Main Skill Seed and Poké Biscuits)
-- Full Sleep Data records instead of only the last 30 days
+- Full Sleep Data records (including those before your Premium Pass started) instead of only the last 30 days
 - A diary to write notes
 
-After 3 uninterrupted months of active Premium Pass, Handy Candy L x1, Sub Skill Seed x1, and Dream Cluster M x1 are given as Loyalty Rewards.
+After every 3 uninterrupted months with Premium Pass, you will be given Loyalty Rewards: Handy Candy L x1, Sub Skill Seed x1, and Dream Cluster M x1.
 
 All players get a 14-day no-cost trial for Premium Pass. During this trial, you receive all the benefits, including the monthly gift, but the trial will not count towards your Loyalty Rewards.
 
