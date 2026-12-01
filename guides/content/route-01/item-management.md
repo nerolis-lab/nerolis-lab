@@ -82,8 +82,8 @@ If a player logs two sleep sessions in a day, the daily Bonus/Premium Biscuit **
 There are two baseline mechanics to be aware of:
 
 - After feeding a Pokémon its first Biscuit, there is a 50% chance of it becoming "All Full" with each subsequent Biscuit fed. "All Full" Pokémon cannot be fed more Biscuits during that sleep session.
-- There is an 8% chance for Biscuits to crit, giving 3x the points, and a 2% chance for Biscuits to full crit, instantly catching the Pokémon.
-  - Hungry Pokémon have a 90% chance to crit and a 10% chance to full crit.
+- There is an 8% chance for Biscuits to 3x-Crit, giving 3x the points, and a 2% chance for Biscuits to Max-Crit, instantly catching the Pokémon.
+  - Hungry Pokémon have a 90% chance to 3x-Crit and a 10% chance to Max-Crit.
 
 ### General Catching Strategies
 
@@ -95,7 +95,7 @@ There are two baseline mechanics to be aware of:
 
 **If there is a single Pokémon of interest**, feed it the Bonus/Premium Biscuit first in case it crits.
 
-**If there are multiple Pokémon of interest**, feed one two Poké Biscuits first. Finish it with the Bonus/Premium Biscuit (or a Poké Biscuit if one crit) if is not full. If it is full, then feed the other Pokémon your Bonus/Premium Biscuit.
+**If there are multiple Pokémon of interest**, feed one two Poké Biscuits first. Finish it with the Bonus/Premium Biscuit (or a Poké Biscuit if one 3x-Crit) if is not full. If it is full, then feed the other Pokémon your Bonus/Premium Biscuit.
 
 **If there are multiple of the same Pokémon of interest**, you can catch one and check its stats before catching another by following these steps:
 
@@ -169,7 +169,7 @@ If you wish to buy Master Biscuits, it is recommended that you:
 
 ### Catching Shiny Pokémon
 
-Shinies are **GUARANTEED** to full crit on the first Biscuit they are fed. **Only feed them a SINGLE Poké Biscuit.** If you have a Master Biscuit, **DO NOT USE YOUR MASTER BISCUIT ON SHINIES.**
+Shinies are **GUARANTEED** to Max-Crit on the first Biscuit they are fed. **Only feed them a SINGLE Poké Biscuit.** If you have a Master Biscuit, **DO NOT USE YOUR MASTER BISCUIT ON SHINIES.**
 
 ## :recoveryincense: Incense
 
