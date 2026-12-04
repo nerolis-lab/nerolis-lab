@@ -196,6 +196,10 @@ Bundle contents are based on the last iteration of each bundle. The important it
 > [!NOTE]
 > These bundle recommendations aim to maximize the _number_ of important items you get **through bundles**. If you only want to maximize the number of a particular item, then buying it directly from the General Store is the best option. However, this is not recommended for most players as it is better to get more value from your diamonds.
 
+### Raising Bundles
+
+New Pokémon release alongside a Raising Bundle that contains an MSS that can only be used on that species. It has negative biscuit value but, at 1,500 diamonds, it is the cheapest bundle with an MSS. For good Skill Specialists that you intend to hunt and use, it is worth considering this bundle.
+
 ## Dream Shards
 
 Coming soon... :ohshit:
