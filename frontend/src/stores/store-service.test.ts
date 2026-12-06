@@ -1,4 +1,5 @@
 import { useComparisonStore } from '@/stores/comparison-store/comparison-store'
+import { useExpCalculatorStore } from '@/stores/exp-calculator-store/exp-calculator-store'
 import { usePokemonStore } from '@/stores/pokemon/pokemon-store'
 import { clearCacheAndLogout, clearCacheKeepLogin, migrateSite } from '@/stores/store-service'
 import { useTeamStore } from '@/stores/team/team-store'
@@ -16,12 +17,14 @@ describe('Store Service', () => {
     const teamStore = useTeamStore()
     const pokemonStore = usePokemonStore()
     const comparisonStore = useComparisonStore()
+    const expCalculatorStore = useExpCalculatorStore()
 
     // Set some state to verify it gets reset
     userStore.avatar = 'some avatar'
     teamStore.teams = createMockTeams(2)
     pokemonStore.upsertLocalPokemon(mocks.createMockPokemon())
     comparisonStore.members = [mocks.createMockMemberProduction()]
+    expCalculatorStore.addStep({ type: 'napIsland', quantity: 7 })
 
     clearCacheAndLogout()
 
@@ -29,6 +32,7 @@ describe('Store Service', () => {
     expect(teamStore.teams).toHaveLength(1)
     expect(Object.keys(pokemonStore.pokemon)).toHaveLength(0)
     expect(comparisonStore.members).toHaveLength(0)
+    expect(expCalculatorStore.planSteps).toHaveLength(0)
   })
 
   it('should clear cache but keep user logged in', () => {
@@ -36,12 +40,14 @@ describe('Store Service', () => {
     const teamStore = useTeamStore()
     const pokemonStore = usePokemonStore()
     const comparisonStore = useComparisonStore()
+    const expCalculatorStore = useExpCalculatorStore()
 
     // Set some state to verify it gets reset
     userStore.avatar = 'some avatar'
     teamStore.teams = createMockTeams(2)
     pokemonStore.upsertLocalPokemon(mocks.createMockPokemon())
     comparisonStore.members = [mocks.createMockMemberProduction()]
+    expCalculatorStore.addStep({ type: 'napIsland', quantity: 7 })
 
     clearCacheKeepLogin()
 
@@ -49,6 +55,7 @@ describe('Store Service', () => {
     expect(teamStore.teams).toHaveLength(1)
     expect(Object.keys(pokemonStore.pokemon)).toHaveLength(0)
     expect(comparisonStore.members).toHaveLength(0)
+    expect(expCalculatorStore.planSteps).toHaveLength(0)
   })
 
   it('should migrate stores', async () => {

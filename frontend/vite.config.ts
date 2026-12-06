@@ -162,6 +162,10 @@ export default defineConfig(({ command }) => ({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
+  optimizeDeps: {
+    // sleepapi-common is a symlinked workspace package; exclude it so its dep cache never goes stale when common's dist rebuilds
+    exclude: ['sleepapi-common']
+  },
   test: {
     globals: true,
     environment: 'jsdom',

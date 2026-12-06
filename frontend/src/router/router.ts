@@ -7,6 +7,7 @@ export enum RouteName {
 
   Calculator = 'Calculator',
   Compare = 'Compare',
+  ExpCalculator = 'Exp Calculator',
   Recipes = 'Recipes',
 
   // Settings
@@ -33,6 +34,7 @@ export enum RouteName {
 
 const CalculatorPage = () => import('@/pages/calculator-page.vue')
 const ComparisonPage = () => import('@/pages/compare/comparison-page.vue')
+const ExpCalculatorPage = () => import('@/pages/exp-calculator/exp-calculator-page.vue')
 const RecipesPage = () => import('@/pages/recipe/recipes-page.vue')
 const DishInfographicPage = () => import('@/pages/dish-infographic/dish-infographic-page.vue')
 
@@ -71,6 +73,11 @@ const router = createRouter({
       path: '/compare',
       name: RouteName.Compare,
       component: ComparisonPage
+    },
+    {
+      path: '/exp-calculator',
+      name: RouteName.ExpCalculator,
+      component: ExpCalculatorPage
     },
     {
       path: '/recipes',
