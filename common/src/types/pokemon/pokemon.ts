@@ -8,6 +8,7 @@ import type { IngredientIndexToIntAmount, IngredientSet, IngredientSetSimple } f
 import type { Mainskill } from '../mainskill/mainskill';
 
 export type PokemonSpecialty = 'berry' | 'ingredient' | 'skill' | 'all';
+export type ExpCurve = 'normal' | 'pseudo' | 'legendary' | 'mythical';
 export interface Pokemon {
   name: string;
   displayName: string;
@@ -29,6 +30,7 @@ export interface Pokemon {
   skill: Mainskill;
   pityProcThreshold: number;
   shinyLocked?: boolean;
+  expCurve?: ExpCurve;
 }
 
 /**

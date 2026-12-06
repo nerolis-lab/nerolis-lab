@@ -391,7 +391,8 @@ export const MEWTWO: Pokemon = createSkillSpecialist({
     b: GREENGRASS_CORN,
     c: SOFT_POTATO
   },
-  skill: BerryZonePsystrike
+  skill: BerryZonePsystrike,
+  expCurve: 'legendary'
 });
 
 export const IGGLYBUFF: Pokemon = preEvolvedPokemon(JIGGLYPUFF, {
@@ -628,7 +629,8 @@ export const RAIKOU: Pokemon = createSkillSpecialist({
     b: FIERY_HERB,
     c: LARGE_LEEK
   },
-  skill: HelperBoost
+  skill: HelperBoost,
+  expCurve: 'legendary'
 });
 
 export const ENTEI: Pokemon = createSkillSpecialist({
@@ -647,7 +649,8 @@ export const ENTEI: Pokemon = createSkillSpecialist({
     b: SNOOZY_TOMATO,
     c: TASTY_MUSHROOM
   },
-  skill: HelperBoost
+  skill: HelperBoost,
+  expCurve: 'legendary'
 });
 
 export const SUICUNE: Pokemon = createSkillSpecialist({
@@ -666,7 +669,8 @@ export const SUICUNE: Pokemon = createSkillSpecialist({
     b: PURE_OIL,
     c: GREENGRASS_CORN
   },
-  skill: HelperBoost
+  skill: HelperBoost,
+  expCurve: 'legendary'
 });
 
 export const TREECKO: Pokemon = createSkillSpecialist({
@@ -872,7 +876,8 @@ export const LATIAS: Pokemon = createSkillSpecialist({
     b: PLUMP_PUMPKIN,
     c: TASTY_MUSHROOM
   },
-  skill: EnergizingCheerSHealPulse
+  skill: EnergizingCheerSHealPulse,
+  expCurve: 'legendary'
 });
 
 export const LATIOS: Pokemon = createSkillSpecialist({
@@ -891,7 +896,8 @@ export const LATIOS: Pokemon = createSkillSpecialist({
     b: FANCY_EGG,
     c: MOOMOO_MILK
   },
-  skill: BerryBurstDracoMeteor
+  skill: BerryBurstDracoMeteor,
+  expCurve: 'legendary'
 });
 
 export const TURTWIG: Pokemon = createSkillSpecialist({
@@ -1123,7 +1129,8 @@ export const CRESSELIA: Pokemon = createSkillSpecialist({
     b: SOOTHING_CACAO,
     c: SNOOZY_TOMATO
   },
-  skill: EnergyForEveryoneSLunarBlessing
+  skill: EnergyForEveryoneSLunarBlessing,
+  expCurve: 'legendary'
 });
 
 export const DWEBBLE: Pokemon = createSkillSpecialist({

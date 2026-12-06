@@ -256,6 +256,15 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"ExpCurve": {
+				"type": "string",
+				"enum": [
+					"normal",
+					"pseudo",
+					"legendary",
+					"mythical"
+				]
+			},
 			"GetPokemonQueryParams": {
 				"properties": {
 					"cyan": {
@@ -628,6 +637,9 @@
 							"application/json": {
 								"schema": {
 									"properties": {
+										"expCurve": {
+											"$ref": "#/components/schemas/ExpCurve"
+										},
 										"shinyLocked": {
 											"type": "boolean"
 										},

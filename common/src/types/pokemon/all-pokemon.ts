@@ -64,7 +64,8 @@ export const MEW: Pokemon = createAllSpecialist({
     ]
   },
   skill: Versatile,
-  shinyLocked: true
+  shinyLocked: true,
+  expCurve: 'mythical'
 });
 
 export const DARKRAI: Pokemon = createAllSpecialist({
@@ -113,5 +114,6 @@ export const DARKRAI: Pokemon = createAllSpecialist({
     ]
   },
   skill: ChargeStrengthMBadDreams,
-  shinyLocked: true
+  shinyLocked: true,
+  expCurve: 'mythical'
 });

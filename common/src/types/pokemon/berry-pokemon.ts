@@ -863,7 +863,8 @@ export const BAGON: Pokemon = createBerrySpecialist({
     b: WARMING_GINGER,
     c: BEAN_SAUSAGE
   },
-  skill: CookingPowerUpS
+  skill: CookingPowerUpS,
+  expCurve: 'pseudo'
 });
 
 export const SHELGON: Pokemon = evolvedPokemon(BAGON, {

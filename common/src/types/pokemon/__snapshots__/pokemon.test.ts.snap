@@ -1088,6 +1088,7 @@ exports[`COMPLETE_POKEDEX > shall not change BAGON unexpectedly 1`] = `
   "evolvesInto": [
     "SHELGON",
   ],
+  "expCurve": "pseudo",
   "frequency": 5300,
   "genders": {
     "female": 0.5,
@@ -7630,6 +7631,7 @@ exports[`COMPLETE_POKEDEX > shall not change CRESSELIA unexpectedly 1`] = `
   "displayName": "Cresselia",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "legendary",
   "frequency": 2300,
   "genders": {
     "female": 1,
@@ -8720,6 +8722,7 @@ exports[`COMPLETE_POKEDEX > shall not change DARKRAI unexpectedly 1`] = `
   "displayName": "Darkrai",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "mythical",
   "frequency": 2900,
   "genders": {
     "female": 0,
@@ -10074,6 +10077,7 @@ exports[`COMPLETE_POKEDEX > shall not change DRAGONAIR unexpectedly 1`] = `
   "evolvesInto": [
     "DRAGONITE",
   ],
+  "expCurve": "pseudo",
   "frequency": 3800,
   "genders": {
     "female": 0.5,
@@ -10190,6 +10194,7 @@ exports[`COMPLETE_POKEDEX > shall not change DRAGONITE unexpectedly 1`] = `
   "displayName": "Dragonite",
   "evolvesFrom": "DRAGONAIR",
   "evolvesInto": [],
+  "expCurve": "pseudo",
   "frequency": 2600,
   "genders": {
     "female": 0.5,
@@ -10423,6 +10428,7 @@ exports[`COMPLETE_POKEDEX > shall not change DRATINI unexpectedly 1`] = `
   "evolvesInto": [
     "DRAGONAIR",
   ],
+  "expCurve": "pseudo",
   "frequency": 5000,
   "genders": {
     "female": 0.5,
@@ -11861,6 +11867,7 @@ exports[`COMPLETE_POKEDEX > shall not change ENTEI unexpectedly 1`] = `
   "displayName": "Entei",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "legendary",
   "frequency": 2400,
   "genders": {
     "female": 0,
@@ -17396,6 +17403,7 @@ exports[`COMPLETE_POKEDEX > shall not change LARVITAR unexpectedly 1`] = `
   "evolvesInto": [
     "PUPITAR",
   ],
+  "expCurve": "pseudo",
   "frequency": 4800,
   "genders": {
     "female": 0.5,
@@ -17511,6 +17519,7 @@ exports[`COMPLETE_POKEDEX > shall not change LATIAS unexpectedly 1`] = `
   "displayName": "Latias",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "legendary",
   "frequency": 2800,
   "genders": {
     "female": 1,
@@ -17686,6 +17695,7 @@ exports[`COMPLETE_POKEDEX > shall not change LATIOS unexpectedly 1`] = `
   "displayName": "Latios",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "legendary",
   "frequency": 2800,
   "genders": {
     "female": 0,
@@ -20005,6 +20015,7 @@ exports[`COMPLETE_POKEDEX > shall not change MEW unexpectedly 1`] = `
   "displayName": "Mew",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "mythical",
   "frequency": 2900,
   "genders": {
     "female": 0,
@@ -20286,6 +20297,7 @@ exports[`COMPLETE_POKEDEX > shall not change MEWTWO unexpectedly 1`] = `
   "displayName": "Mewtwo",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "legendary",
   "frequency": 2300,
   "genders": {
     "female": 0,
@@ -25678,6 +25690,7 @@ exports[`COMPLETE_POKEDEX > shall not change PUPITAR unexpectedly 1`] = `
   "evolvesInto": [
     "TYRANITAR",
   ],
+  "expCurve": "pseudo",
   "frequency": 3600,
   "genders": {
     "female": 0.5,
@@ -26531,6 +26544,7 @@ exports[`COMPLETE_POKEDEX > shall not change RAIKOU unexpectedly 1`] = `
   "displayName": "Raikou",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "legendary",
   "frequency": 2100,
   "genders": {
     "female": 0,
@@ -27550,6 +27564,7 @@ exports[`COMPLETE_POKEDEX > shall not change SALAMENCE unexpectedly 1`] = `
   "displayName": "Salamence",
   "evolvesFrom": "SHELGON",
   "evolvesInto": [],
+  "expCurve": "pseudo",
   "frequency": 2800,
   "genders": {
     "female": 0.5,
@@ -28152,6 +28167,7 @@ exports[`COMPLETE_POKEDEX > shall not change SHELGON unexpectedly 1`] = `
   "evolvesInto": [
     "SALAMENCE",
   ],
+  "expCurve": "pseudo",
   "frequency": 3800,
   "genders": {
     "female": 0.5,
@@ -30633,6 +30649,7 @@ exports[`COMPLETE_POKEDEX > shall not change SUICUNE unexpectedly 1`] = `
   "displayName": "Suicune",
   "evolvesFrom": undefined,
   "evolvesInto": [],
+  "expCurve": "legendary",
   "frequency": 2700,
   "genders": {
     "female": 0,
@@ -36485,6 +36502,7 @@ exports[`COMPLETE_POKEDEX > shall not change TYRANITAR unexpectedly 1`] = `
   "displayName": "Tyranitar",
   "evolvesFrom": "PUPITAR",
   "evolvesInto": [],
+  "expCurve": "pseudo",
   "frequency": 2700,
   "genders": {
     "female": 0.5,
