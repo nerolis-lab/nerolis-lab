@@ -28,6 +28,6 @@
     "vitepress": "2.0.0-alpha.18",
     "vitest": "^4.1.11",
     "vue": "^3.5.46",
-    "vuetify": "^4.3.5"
+    "vuetify": "^4.3.6"
   }
 }
