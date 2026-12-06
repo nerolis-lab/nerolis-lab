@@ -38,7 +38,7 @@ Healers are the Pokémon that most easily get a ribbon because they are almost a
 Not-fully-evolved Pokémon gain additional benefits, alongside the Carry Limit increase, based on the number of remaining evolutions they have available. For example, a Pichu has 2 evolutions remaining, a Pikachu has 1, and a Raichu is fully evolved and does not gain these additional benefits.
 
 > [!NOTE]
-> The benefits provided by ribbons depend on the current evolution stats of a Pokémon, not its evolution status when it first got the ribbon.
+> The benefits provided by ribbons depend on the current evolution status of a Pokémon, not its evolution status when it first got the ribbon.
 
 |           Ribbon           | 1 Evolution Left | 2 Evolutions Left |
 | :------------------------: | :--------------: | :---------------: |
