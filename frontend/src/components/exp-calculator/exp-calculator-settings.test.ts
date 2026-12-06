@@ -6,6 +6,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
+import { VBtn } from 'vuetify/components'
 
 describe('ExpCalculatorSettings', () => {
   let wrapper: VueWrapper<InstanceType<typeof ExpCalculatorSettings>>
@@ -24,7 +25,7 @@ describe('ExpCalculatorSettings', () => {
   })
 
   it('opens the pokemon search dialog when "Add a mon" is clicked', async () => {
-    await wrapper.find('button').trigger('click')
+    await wrapper.find('.mon-tile').trigger('click')
 
     const dialogStore = useDialogStore()
     expect(dialogStore.pokemonSearchDialog).toBe(true)
@@ -38,7 +39,7 @@ describe('ExpCalculatorSettings', () => {
 
     expect(wrapper.findComponent({ name: 'ExpNatureToggle' }).exists()).toBe(false)
     expect(wrapper.findComponent({ name: 'ExpCurveToggle' }).exists()).toBe(false)
-    expect(wrapper.text()).toContain(pokemonInstance.nature.prettyName)
+    expect(wrapper.text()).toContain(pokemonInstance.nature.name)
   })
 
   it('clears the selected Pokemon and returns to manual entry', async () => {
@@ -46,8 +47,17 @@ describe('ExpCalculatorSettings', () => {
     store.setPokemonInstance(mocks.createMockPokemon())
     await nextTick()
 
-    await wrapper.findAll('button')[1].trigger('click')
+    const clear = wrapper.findAllComponents(VBtn).find((btn) => btn.props('icon') === 'mdi-close')
+    await clear?.trigger('click')
 
     expect(store.pokemonInstance).toBeUndefined()
+  })
+
+  it('updates the starting level from the slider', async () => {
+    const store = useExpCalculatorStore()
+
+    await wrapper.findComponent({ name: 'ExpLevelSlider' }).vm.$emit('update:modelValue', 12)
+
+    expect(store.startingLevel).toEqual(12)
   })
 })

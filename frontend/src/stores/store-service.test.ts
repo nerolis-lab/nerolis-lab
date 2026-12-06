@@ -24,7 +24,7 @@ describe('Store Service', () => {
     teamStore.teams = createMockTeams(2)
     pokemonStore.upsertLocalPokemon(mocks.createMockPokemon())
     comparisonStore.members = [mocks.createMockMemberProduction()]
-    expCalculatorStore.addStep({ type: 'napIsland', quantity: 7 })
+    expCalculatorStore.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
 
     clearCacheAndLogout()
 
@@ -47,7 +47,7 @@ describe('Store Service', () => {
     teamStore.teams = createMockTeams(2)
     pokemonStore.upsertLocalPokemon(mocks.createMockPokemon())
     comparisonStore.members = [mocks.createMockMemberProduction()]
-    expCalculatorStore.addStep({ type: 'napIsland', quantity: 7 })
+    expCalculatorStore.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
 
     clearCacheKeepLogin()
 

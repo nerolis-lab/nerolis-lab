@@ -19,25 +19,25 @@ describe('ExpPlan', () => {
 
   it('shows "Add step" even with no Pokemon selected, so a plan can be started without saving one', () => {
     expect(wrapper.text()).toContain('Add step')
-    expect(wrapper.text()).not.toContain('Save this Pokemon to your box')
+    expect(wrapper.text()).not.toContain('Save this mon to your box')
   })
 
   it('prompts to save the Pokemon once steps exist for an unsaved one', async () => {
     const store = useExpCalculatorStore()
-    store.addStep({ type: 'napIsland', quantity: 7 })
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
     await nextTick()
 
     expect(wrapper.text()).toContain('Add step')
-    expect(wrapper.text()).toContain('Save this Pokemon to your box')
+    expect(wrapper.text()).toContain('Save this mon to your box')
   })
 
   it('does not prompt to save once a saved Pokemon is selected', async () => {
     const store = useExpCalculatorStore()
     store.setPokemonInstance(mocks.createMockPokemon({ saved: true }))
-    store.addStep({ type: 'napIsland', quantity: 7 })
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
     await nextTick()
 
-    expect(wrapper.text()).not.toContain('Save this Pokemon to your box')
+    expect(wrapper.text()).not.toContain('Save this mon to your box')
   })
 
   it('adds a default candySpend step directly, with no intermediate dialog', async () => {
@@ -47,13 +47,13 @@ describe('ExpPlan', () => {
 
     expect(wrapper.findComponent({ name: 'VDialog' }).exists()).toBe(false)
     expect(store.planSteps).toHaveLength(1)
-    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', quantity: 1 })
+    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', mode: 'quantity', quantity: 1 })
   })
 
   it('updates a step in place and reorders it alongside the others', async () => {
     const store = useExpCalculatorStore()
-    store.addStep({ type: 'napIsland', quantity: 7 })
-    store.addStep({ type: 'sleepExp', quantity: 3 })
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
+    store.addStep({ type: 'sleepExp', mode: 'quantity', quantity: 3 })
     await nextTick()
 
     const steps = wrapper.findAllComponents({ name: 'ExpPlanStep' })
@@ -65,15 +65,33 @@ describe('ExpPlan', () => {
     const [firstStep] = wrapper.findAllComponents({ name: 'ExpPlanStep' })
     await firstStep.vm.$emit('update', { quantity: 5 })
 
-    expect(store.planSteps[0]).toMatchObject({ type: 'sleepExp', quantity: 5 })
+    expect(store.planSteps[0]).toMatchObject({ type: 'sleepExp', mode: 'quantity', quantity: 5 })
   })
 
   it('renders one ExpPlanStep per step in the store', async () => {
     const store = useExpCalculatorStore()
-    store.addStep({ type: 'napIsland', quantity: 7 })
-    store.addStep({ type: 'sleepExp', quantity: 3 })
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
+    store.addStep({ type: 'sleepExp', mode: 'quantity', quantity: 3 })
     await nextTick()
 
     expect(wrapper.findAllComponents({ name: 'ExpPlanStep' })).toHaveLength(2)
+  })
+
+  it('has no totals callout without steps', () => {
+    expect(wrapper.find('.plan-total').exists()).toBe(false)
+  })
+
+  it('shows the final level and total candy and shards across all steps', async () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'candySpend', mode: 'target', target: 10 })
+    store.addStep({ type: 'candySpend', mode: 'target', target: 20 })
+    await nextTick()
+
+    const [first, second] = store.stepResults
+    const total = wrapper.find('.plan-total').text()
+    expect(total).toContain('Lv.1')
+    expect(total).toContain('Lv.20')
+    expect(total).toContain((first.candies + second.candies).toLocaleString())
+    expect(total).toContain((first.shards + second.shards).toLocaleString())
   })
 })

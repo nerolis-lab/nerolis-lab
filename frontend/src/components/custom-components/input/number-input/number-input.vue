@@ -34,12 +34,20 @@
 import type { Density } from '@/types/vuetify/density'
 import { computed, defineComponent, type PropType, ref, watch } from 'vue'
 
+function isEmpty(value: unknown): boolean {
+  return value === '' || value == null
+}
+
 export default defineComponent({
   name: 'NumberInput',
   props: {
     modelValue: {
       type: Number,
-      required: true
+      default: undefined
+    },
+    allowEmpty: {
+      type: Boolean,
+      default: false
     },
     rules: {
       type: Array as PropType<Array<(value: any) => boolean | string>>,
@@ -138,7 +146,8 @@ export default defineComponent({
 
     // Combine auto rules with prop rules
     const combinedRules = computed(() => {
-      return [...autoRules.value, ...props.rules]
+      const rules = [...autoRules.value, ...props.rules]
+      return props.allowEmpty ? rules.map((rule) => (value: any) => isEmpty(value) || rule(value)) : rules
     })
 
     // Check if current value violates any rules
@@ -206,6 +215,14 @@ export default defineComponent({
       setTimeout(() => target.select(), 1)
     },
     handleUpdate() {
+      if (this.allowEmpty && isEmpty(this.internalValue)) {
+        if (this.modelValue !== undefined) {
+          this.$emit('update:modelValue', undefined)
+          this.$emit('update-number', undefined)
+        }
+        return
+      }
+
       const numValue = Number(this.internalValue)
 
       // Don't emit if value hasn't changed

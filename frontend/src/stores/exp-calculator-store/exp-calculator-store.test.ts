@@ -1,5 +1,6 @@
 import { useExpCalculatorStore } from '@/stores/exp-calculator-store/exp-calculator-store'
 import { mocks } from '@/vitest'
+import { MAX_POKEMON_LEVEL } from 'sleepapi-common'
 import { describe, expect, it } from 'vitest'
 
 describe('effectiveNatureModifier / effectiveCurve', () => {
@@ -43,121 +44,62 @@ describe('canSaveSteps', () => {
   })
 })
 
-describe('syncFirstStep', () => {
-  it('creates a target-based candySpend step when none exists and a target is set', () => {
+describe('seedPlan', () => {
+  it('seeds an empty plan with a target-mode candy step', () => {
     const store = useExpCalculatorStore()
-    store.setTargetLevel(10)
+    store.seedPlan()
 
     expect(store.planSteps).toHaveLength(1)
-    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', target: 10, quantity: undefined })
-  })
-
-  it('creates a fixed-amount candySpend step when none exists and there is no target', () => {
-    const store = useExpCalculatorStore()
-    store.setTargetLevel(undefined)
-
-    expect(store.planSteps).toHaveLength(1)
+    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', mode: 'target' })
     expect(store.planSteps[0].target).toBeUndefined()
-    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', quantity: 1 })
   })
 
-  it('keeps the first step in sync with the target level as it changes', () => {
+  it('leaves an existing plan alone', () => {
     const store = useExpCalculatorStore()
-    store.setTargetLevel(10)
-    store.setTargetLevel(20)
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
+    store.seedPlan()
 
     expect(store.planSteps).toHaveLength(1)
-    expect(store.planSteps[0]).toMatchObject({ target: 20 })
-  })
-
-  it('switches the first step to fixed-amount mode without creating a second step', () => {
-    const store = useExpCalculatorStore()
-    store.setTargetLevel(10)
-    store.setTargetLevel(undefined)
-
-    expect(store.planSteps).toHaveLength(1)
-    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', target: undefined, quantity: 1 })
-  })
-
-  it('preserves a manually-edited fixed amount instead of resetting it to the default', () => {
-    const store = useExpCalculatorStore()
-    store.setTargetLevel(undefined)
-    store.updateStep(store.planSteps[0].id, { quantity: 500 })
-
-    store.setStartingLevel(2) // any unrelated settings change re-triggers the sync
-
-    expect(store.planSteps[0].quantity).toEqual(500)
-  })
-
-  it('does not touch steps added after the first one', () => {
-    const store = useExpCalculatorStore()
-    store.setTargetLevel(10)
-    store.addStep({ type: 'napIsland', quantity: 7 })
-
-    store.setTargetLevel(20)
-
-    expect(store.planSteps).toHaveLength(2)
-    expect(store.planSteps[1]).toMatchObject({ type: 'napIsland', quantity: 7 })
+    expect(store.planSteps[0].type).toEqual('napIsland')
   })
 })
 
-describe('setStartingLevel / setTargetLevel', () => {
-  it('raises the target level if it would otherwise fall to or below the new starting level', () => {
+describe('milestone targets', () => {
+  it('targets the next milestone above the starting level when no target was entered', () => {
     const store = useExpCalculatorStore()
-    store.setTargetLevel(10)
-    store.setStartingLevel(20)
+    store.addStep({ type: 'candySpend', mode: 'target' })
 
-    expect(store.startingLevel).toEqual(20)
-    expect(store.targetLevel).toEqual(21)
+    expect(store.stepResults[0]).toMatchObject({ target: 10, resultingLevel: 10 })
   })
 
-  it('leaves the target level alone when it is still above the new starting level', () => {
+  it('follows the starting level to the next milestone instead of the level after it', () => {
     const store = useExpCalculatorStore()
-    store.setTargetLevel(30)
-    store.setStartingLevel(20)
+    store.addStep({ type: 'candySpend', mode: 'target' })
+    store.setStartingLevel(25)
 
-    expect(store.targetLevel).toEqual(30)
+    expect(store.stepResults[0].target).toEqual(30)
   })
 
-  it('does not allow the target level to go to or below the starting level', () => {
+  it('uses the level the previous step reached', () => {
     const store = useExpCalculatorStore()
-    store.setStartingLevel(20)
-    store.setTargetLevel(20)
+    store.addStep({ type: 'candySpend', mode: 'target', target: 40 })
+    store.addStep({ type: 'candySpend', mode: 'target' })
 
-    expect(store.targetLevel).toEqual(21)
+    expect(store.stepResults[1]).toMatchObject({ startingLevel: 40, target: 50 })
   })
 
-  it('does not allow the target level to go below the starting level', () => {
+  it('keeps an entered target instead of the milestone', () => {
     const store = useExpCalculatorStore()
-    store.setStartingLevel(20)
-    store.setTargetLevel(10)
+    store.addStep({ type: 'candySpend', mode: 'target', target: 15 })
 
-    expect(store.targetLevel).toEqual(21)
+    expect(store.stepResults[0].target).toEqual(15)
   })
 
-  it('setting a Pokemon instance clamps the target level to above its starting level', () => {
+  it('has no target for amount-mode steps', () => {
     const store = useExpCalculatorStore()
-    store.setTargetLevel(5)
-    store.setPokemonInstance(mocks.createMockPokemon({ level: 15 }))
+    store.addStep({ type: 'candySpend', mode: 'quantity', target: 15, quantity: 3 })
 
-    expect(store.startingLevel).toEqual(15)
-    expect(store.targetLevel).toEqual(16)
-  })
-
-  it('clears the target when the starting level is raised to the level cap', () => {
-    const store = useExpCalculatorStore()
-    store.setTargetLevel(50)
-    store.setStartingLevel(70)
-
-    expect(store.targetLevel).toBeUndefined()
-  })
-
-  it('refuses to set a target when the starting level is already at the level cap', () => {
-    const store = useExpCalculatorStore()
-    store.setStartingLevel(70)
-    store.setTargetLevel(70)
-
-    expect(store.targetLevel).toBeUndefined()
+    expect(store.stepResults[0].target).toBeUndefined()
   })
 })
 
@@ -168,8 +110,8 @@ describe('stepResults / reordering', () => {
     store.manualNatureModifier = 1
     store.manualExpCurve = 'normal'
 
-    store.addStep({ type: 'candySpend', target: 5 })
-    store.addStep({ type: 'sleepExp', quantity: 2 })
+    store.addStep({ type: 'candySpend', mode: 'target', target: 5 })
+    store.addStep({ type: 'sleepExp', mode: 'quantity', quantity: 2 })
 
     const [first, second] = store.stepResults
     expect(first.startingLevel).toEqual(1)
@@ -187,7 +129,7 @@ describe('stepResults / reordering', () => {
 
   it('removes a step', () => {
     const store = useExpCalculatorStore()
-    store.addStep({ type: 'napIsland', quantity: 7 })
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
     const id = store.planSteps[0].id
 
     store.removeStep(id)
@@ -200,21 +142,117 @@ describe('stepResults / reordering', () => {
     store.startingLevel = 1
     store.manualNatureModifier = 1
     store.manualExpCurve = 'normal'
-    store.addStep({ type: 'napIsland', quantity: 7 })
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
     const id = store.planSteps[0].id
 
-    store.updateStep(id, { type: 'candySpend', target: 5, quantity: undefined })
+    store.updateStep(id, { type: 'candySpend', mode: 'target', target: 5, quantity: undefined })
 
-    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', target: 5, quantity: undefined })
+    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', mode: 'target', target: 5, quantity: undefined })
     expect(store.stepResults[0].resultingLevel).toEqual(5)
+  })
+
+  it('raises a target that has fallen behind to the level after the one reached so far', () => {
+    const store = useExpCalculatorStore()
+    store.setStartingLevel(30)
+    store.addStep({ type: 'candySpend', mode: 'target', target: 20 })
+
+    const [result] = store.stepResults
+    expect(result).toMatchObject({ target: 31, resultingLevel: 31 })
+    expect(result.candies).toBeGreaterThan(0)
+  })
+
+  it('lets a raised target return to its own value once the starting level drops again', () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'candySpend', mode: 'target', target: 20 })
+    store.setStartingLevel(30)
+    store.setStartingLevel(5)
+
+    expect(store.stepResults[0]).toMatchObject({ target: 20, resultingLevel: 20 })
+  })
+
+  it('caps a raised target at the level cap', () => {
+    const store = useExpCalculatorStore()
+    store.setStartingLevel(MAX_POKEMON_LEVEL)
+    store.addStep({ type: 'candySpend', mode: 'target', target: 20 })
+
+    expect(store.stepResults[0]).toMatchObject({
+      target: MAX_POKEMON_LEVEL,
+      resultingLevel: MAX_POKEMON_LEVEL,
+      candies: 0
+    })
   })
 
   it('does nothing when updating a step id that does not exist', () => {
     const store = useExpCalculatorStore()
-    store.addStep({ type: 'napIsland', quantity: 7 })
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
 
     store.updateStep('missing-id', { quantity: 99 })
 
     expect(store.planSteps[0].quantity).toEqual(7)
+  })
+})
+
+describe('candy boosts', () => {
+  it('spends the entered amount of candy at double EXP', () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'candySpend', mode: 'quantity', quantity: 100 })
+    store.addStep({ type: 'miniCandyBoost', mode: 'quantity', quantity: 100 })
+    const normal = store.stepResults[0]
+
+    store.removeStep(store.planSteps[0].id)
+    const boosted = store.stepResults[0]
+
+    expect(boosted.candies).toEqual(100)
+    expect(boosted.resultingLevel).toBeGreaterThan(normal.resultingLevel)
+  })
+
+  it('reports the weeks of boost the candy takes once it is more than one week', () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'miniCandyBoost', mode: 'quantity', quantity: 351 })
+
+    expect(store.stepResults[0].units).toEqual(2)
+  })
+
+  it('does not report weeks when the candy fits within one week', () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'miniCandyBoost', mode: 'quantity', quantity: 350 })
+
+    expect(store.stepResults[0].units).toBeUndefined()
+  })
+
+  it('does not report weeks for normal candy', () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'candySpend', mode: 'quantity', quantity: 100 })
+
+    expect(store.stepResults[0].units).toBeUndefined()
+  })
+})
+
+describe('nap island and sleep EXP targets', () => {
+  it.each(['napIsland', 'sleepExp'] as const)('%s finds the fewest days/nights that reach the target', (type) => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type, mode: 'target', target: 12 })
+    const [result] = store.stepResults
+
+    expect(result.resultingLevel).toBeGreaterThanOrEqual(12)
+    expect(result.units).toBeGreaterThan(0)
+
+    store.updateStep(store.planSteps[0].id, { mode: 'quantity', quantity: result.units! - 1 })
+    expect(store.stepResults[0].resultingLevel).toBeLessThan(12)
+  })
+
+  it('needs no nights when already at the level cap', () => {
+    const store = useExpCalculatorStore()
+    store.setStartingLevel(MAX_POKEMON_LEVEL)
+    store.addStep({ type: 'sleepExp', mode: 'target' })
+
+    expect(store.stepResults[0]).toMatchObject({ units: 0, resultingLevel: MAX_POKEMON_LEVEL })
+  })
+
+  it('does not report days/nights in amount mode', () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 3 })
+
+    expect(store.stepResults[0].units).toBeUndefined()
   })
 })

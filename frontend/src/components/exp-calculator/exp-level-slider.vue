@@ -15,6 +15,8 @@
 </template>
 
 <script lang="ts">
+import { EXP_LEVEL_MILESTONES } from '@/types/exp/exp-milestones'
+
 export default {
   name: 'ExpLevelSlider',
   props: {
@@ -42,7 +44,7 @@ export default {
       }
     },
     tickLabels(): Record<number, string> {
-      return [1, 10, 25, 30, 50, 60, this.max]
+      return [...new Set([1, ...EXP_LEVEL_MILESTONES, this.max])]
         .filter((level) => level <= this.max)
         .reduce(
           (acc, level) => {

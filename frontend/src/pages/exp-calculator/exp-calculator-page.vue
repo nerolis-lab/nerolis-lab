@@ -18,7 +18,7 @@ export default defineComponent({
     ExpPlan
   },
   created() {
-    useExpCalculatorStore().syncFirstStep()
+    useExpCalculatorStore().seedPlan()
   }
 })
 </script>
@@ -26,11 +26,13 @@ export default defineComponent({
 <style lang="scss">
 .exp-calculator-container {
   max-width: 100%;
+  padding: 8px;
 }
 
 @media (min-width: $desktop) {
   .exp-calculator-container {
     max-width: 90dvw;
+    padding: 16px;
   }
 }
 </style>

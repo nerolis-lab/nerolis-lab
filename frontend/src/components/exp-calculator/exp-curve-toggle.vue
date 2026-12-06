@@ -5,35 +5,36 @@
     :items="EXP_CURVES"
     item-title="label"
     item-value="curve"
-    label="Exp curve"
+    variant="outlined"
+    density="compact"
+    hide-details
   >
-    <template #append-inner>
+    <template #prepend-inner>
       <v-img
         :src="avatarImage({ pokemonName: selectedCurveInfo.exampleSpecies, shiny: false, happy: false })"
-        width="28"
-        height="28"
+        alt=""
+        class="curve-avatar"
       />
     </template>
     <template #item="{ item, props }">
       <v-list-item v-bind="props" :title="item.raw.label">
-        <template #append>
+        <template #prepend>
           <v-img
             :src="avatarImage({ pokemonName: item.raw.exampleSpecies, shiny: false, happy: false })"
-            width="28"
-            height="28"
+            alt=""
+            class="curve-avatar mr-2"
           />
         </template>
       </v-list-item>
     </template>
   </v-select>
 
-  <v-btn-toggle v-else v-model="internalValue" style="height: 40px; width: 100%" mandatory color="primary" rounded="xl" base-color="surface">
-    <v-btn v-for="curveInfo in EXP_CURVES" :key="curveInfo.curve" :value="curveInfo.curve" style="width: 25%">
+  <v-btn-toggle v-else v-model="internalValue" class="curve-toggle" mandatory color="primary" rounded="xl" base-color="surface">
+    <v-btn v-for="curveInfo in EXP_CURVES" :key="curveInfo.curve" :value="curveInfo.curve" class="curve-toggle-btn">
       <v-img
         :src="avatarImage({ pokemonName: curveInfo.exampleSpecies, shiny: false, happy: false })"
-        width="24"
-        height="24"
-        class="mr-1"
+        alt=""
+        class="curve-avatar mr-1"
       />
       {{ curveInfo.label }}
     </v-btn>
@@ -73,3 +74,20 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.curve-toggle {
+  height: 32px;
+  width: 100%;
+}
+
+.curve-toggle-btn {
+  width: 25%;
+}
+
+.curve-avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+</style>

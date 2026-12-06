@@ -1,17 +1,17 @@
 <template>
-  <v-card class="pa-4 mt-4 frosted-glass" rounded="lg">
-    <div class="flex-between align-center">
-      <span class="text-h6">Plan</span>
-      <v-btn color="primary" @click="addStep">Add step</v-btn>
-    </div>
-    <div v-if="store.stepResults.length > 0 && !store.canSaveSteps" class="text-caption">
-      Save this Pokemon to your box to save this plan for it.
-    </div>
+  <div>
+    <v-row no-gutters class="flex-between flex-nowrap mt-3">
+      <span v-if="store.stepResults.length > 0 && !store.canSaveSteps" class="text-strength text-body-1 mr-2">
+        Save this mon to your box to save this plan for it
+      </span>
+      <v-btn color="primary" rounded="pill" prepend-icon="mdi-plus" class="ml-auto" @click="addStep">Add step</v-btn>
+    </v-row>
 
     <ExpPlanStep
       v-for="(result, index) in store.stepResults"
       :key="result.step.id"
       :result="result"
+      :step-number="index + 1"
       :is-first="index === 0"
       :is-last="index === store.stepResults.length - 1"
       @move-up="store.moveStepUp(result.step.id)"
@@ -19,7 +19,25 @@
       @remove="store.removeStep(result.step.id)"
       @update="(changes) => store.updateStep(result.step.id, changes)"
     />
-  </v-card>
+
+    <v-card v-if="store.stepResults.length > 0" class="frosted-glass pa-3 mt-2 plan-total" elevation="0">
+      <v-row no-gutters class="flex-center flex-nowrap">
+        <span class="text-h5">Lv.{{ store.startingLevel }}</span>
+        <v-icon size="24" class="mx-2">mdi-arrow-right</v-icon>
+        <span class="text-h4 font-weight-medium text-primary">Lv.{{ store.finalLevel }}</span>
+      </v-row>
+      <v-row no-gutters class="flex-center flex-nowrap mt-2">
+        <div class="flex-center">
+          <v-img src="/images/misc/candy.png" alt="candies" title="candies" class="total-icon" />
+          <span class="text-h6 font-weight-medium ml-1">{{ store.totalCandies.toLocaleString() }}</span>
+        </div>
+        <div class="flex-center ml-6">
+          <v-img src="/images/unit/shard.png" alt="dream shards" title="dream shards" class="total-icon" />
+          <span class="text-h6 font-weight-medium ml-1">{{ store.totalShards.toLocaleString() }}</span>
+        </div>
+      </v-row>
+    </v-card>
+  </div>
 </template>
 
 <script lang="ts">
@@ -37,8 +55,16 @@ export default {
   },
   methods: {
     addStep() {
-      this.store.addStep({ type: 'candySpend', quantity: 1 })
+      this.store.addStep({ type: 'candySpend', mode: 'quantity', quantity: 1 })
     }
   }
 }
 </script>
+
+<style lang="scss" scoped>
+.total-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+</style>

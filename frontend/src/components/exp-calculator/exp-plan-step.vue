@@ -1,76 +1,151 @@
 <template>
-  <v-card class="pa-3 mb-2" variant="tonal">
-    <v-row dense class="align-center">
-      <v-col cols="12" sm="3">
-        <v-select v-model="stepType" :items="stepTypeItems" label="Step type" density="compact" hide-details></v-select>
+  <v-card class="frosted-glass pa-2 mt-2" elevation="0">
+    <v-row dense class="flex-left flex-wrap">
+      <v-col :cols="isMobile ? 12 : 'auto'" order="2">
+        <v-select
+          v-model="stepType"
+          :items="stepTypeItems"
+          class="step-type-select"
+          aria-label="step type"
+          variant="outlined"
+          density="compact"
+          hide-details
+        ></v-select>
       </v-col>
 
-      <v-col v-if="supportsTarget" cols="auto">
-        <v-btn-toggle v-model="inputMode" mandatory density="compact">
-          <v-btn value="target" size="small">Target level</v-btn>
-          <v-btn value="quantity" size="small">Fixed amount</v-btn>
+      <v-col v-if="isMobile" order="8" class="flex-left">
+        <span class="text-x-small text-medium-emphasis">Step {{ stepNumber }}</span>
+      </v-col>
+      <v-col cols="auto" :order="isMobile ? 8 : 12" class="flex-center">
+        <v-btn
+          icon="mdi-arrow-up"
+          :disabled="isFirst"
+          size="32"
+          variant="plain"
+          aria-label="move step up"
+          @click="$emit('move-up')"
+        ></v-btn>
+        <v-btn
+          icon="mdi-arrow-down"
+          :disabled="isLast"
+          size="32"
+          variant="plain"
+          aria-label="move step down"
+          @click="$emit('move-down')"
+        ></v-btn>
+        <v-btn
+          icon="mdi-delete"
+          size="32"
+          variant="text"
+          color="error-3"
+          aria-label="remove step"
+          @click="$emit('remove')"
+        ></v-btn>
+      </v-col>
+
+      <v-col cols="auto" order="4" class="flex-center">
+        <v-btn-toggle
+          v-model="inputMode"
+          class="mode-toggle"
+          mandatory
+          color="primary"
+          rounded="xl"
+          base-color="surface"
+        >
+          <v-btn value="target" class="mode-toggle-btn">Target</v-btn>
+          <v-btn value="quantity" class="mode-toggle-btn">Amount</v-btn>
         </v-btn-toggle>
       </v-col>
 
-      <v-col cols="auto" style="width: 140px">
-        <v-text-field
-          v-if="supportsTarget && inputMode === 'target'"
-          v-model.number="targetValue"
-          type="number"
-          label="Target level"
-          density="compact"
-          hide-details
-        ></v-text-field>
-        <v-text-field v-else v-model.number="quantityValue" type="number" :label="quantityLabel" density="compact" hide-details></v-text-field>
+      <v-col cols="auto" order="5" class="flex-left text-body-1">
+        <template v-if="inputMode === 'target'">
+          <span class="mr-1">Lv.</span>
+          <NumberInput
+            :model-value="result.step.target != null ? result.target : undefined"
+            :placeholder="String(result.target ?? '')"
+            persistent-placeholder
+            allow-empty
+            class="number-field"
+            density="compact"
+            :show-status="false"
+            :min="result.startingLevel + 1"
+            :max="MAX_POKEMON_LEVEL"
+            @update-number="(value?: number) => emitUpdate({ target: value })"
+          />
+        </template>
+        <template v-else>
+          <NumberInput
+            :model-value="result.step.quantity ?? 1"
+            class="number-field"
+            density="compact"
+            :show-status="false"
+            :min="0"
+            @update-number="(value: number) => emitUpdate({ quantity: value })"
+          />
+          <span class="ml-1">{{ quantityLabel }}</span>
+        </template>
       </v-col>
 
       <template v-if="result.step.type === 'sleepExp'">
-        <v-col cols="auto" style="width: 120px">
-          <v-text-field
-            v-model.number="sleepScoreValue"
-            type="number"
-            min="1"
-            max="100"
-            label="Sleep score"
+        <v-col cols="auto" order="6" class="flex-left text-body-1">
+          <span class="mr-1">Score</span>
+          <NumberInput
+            :model-value="result.step.sleepScore ?? 100"
+            class="number-field"
             density="compact"
-            hide-details
-          ></v-text-field>
+            :show-status="false"
+            :min="1"
+            :max="100"
+            @update-number="(value: number) => emitUpdate({ sleepScore: value })"
+          />
         </v-col>
-        <v-col cols="auto" style="width: 160px">
-          <v-text-field
-            v-model.number="sleepExpBonusCountValue"
-            type="number"
-            min="0"
-            max="5"
-            label="Sleep EXP Bonus teammates"
+        <v-col cols="auto" order="6" class="flex-left text-body-1">
+          <span class="mr-1">EXP bonus mons</span>
+          <NumberInput
+            :model-value="result.step.sleepExpBonusCount ?? 0"
+            class="number-field"
             density="compact"
-            hide-details
-          ></v-text-field>
+            :show-status="false"
+            :min="0"
+            :max="5"
+            @update-number="(value: number) => emitUpdate({ sleepExpBonusCount: value })"
+          />
         </v-col>
       </template>
 
-      <v-spacer></v-spacer>
+      <v-spacer v-if="!isMobile" class="order-10"></v-spacer>
 
-      <v-col cols="auto" class="flex-center">
-        <span class="text-caption mr-2">Lv.{{ result.startingLevel }} -&gt; Lv.{{ result.resultingLevel }}</span>
-        <template v-if="result.candies > 0">
-          <span class="text-caption mr-1">{{ result.candies.toLocaleString() }}</span>
-          <v-img src="/images/misc/candy.png" height="18" width="18" alt="candies" title="candies"></v-img>
-        </template>
-        <template v-if="result.shards > 0">
-          <span class="text-caption mr-1 ml-2">{{ result.shards.toLocaleString() }}</span>
-          <v-img src="/images/unit/shard.png" height="16" width="16" alt="dream shards" title="dream shards"></v-img>
-        </template>
-        <v-btn icon="mdi-arrow-up" :disabled="isFirst" size="small" variant="text" @click="$emit('move-up')"></v-btn>
-        <v-btn icon="mdi-arrow-down" :disabled="isLast" size="small" variant="text" @click="$emit('move-down')"></v-btn>
-        <v-btn icon="mdi-delete" size="small" variant="text" @click="$emit('remove')"></v-btn>
+      <v-col :cols="isMobile ? 12 : 'auto'" :order="isMobile ? 7 : 11" class="flex-right flex-nowrap result-col">
+        <span class="text-no-wrap">Lv.{{ result.startingLevel }}</span>
+        <v-icon size="18" class="mx-1">mdi-arrow-right</v-icon>
+        <span class="text-no-wrap font-weight-medium">Lv.{{ result.resultingLevel }}</span>
+        <span v-if="result.units != null" class="text-no-wrap font-weight-medium ml-4">
+          {{ result.units.toLocaleString() }} {{ unitLabel }}
+        </span>
+
+        <div v-if="result.candies > 0" class="flex-center ml-4">
+          <v-img src="/images/misc/candy.png" alt="candies" title="candies" class="cost-icon" />
+          <span class="font-weight-medium ml-1">{{ result.candies.toLocaleString() }}</span>
+        </div>
+        <div v-if="result.shards > 0" class="flex-center ml-3">
+          <v-img src="/images/unit/shard.png" alt="dream shards" title="dream shards" class="cost-icon" />
+          <span class="font-weight-medium ml-1">{{ result.shards.toLocaleString() }}</span>
+        </div>
       </v-col>
     </v-row>
   </v-card>
 </template>
 
 <script lang="ts">
-import type { ExpPlanStep, ExpPlanStepType, ExpStepResult } from '@/stores/exp-calculator-store/exp-calculator-store'
+import NumberInput from '@/components/custom-components/input/number-input/number-input.vue'
+import { useBreakpoint } from '@/composables/use-breakpoint/use-breakpoint'
+import {
+  type ExpPlanStep,
+  type ExpPlanStepMode,
+  type ExpPlanStepType,
+  type ExpStepResult
+} from '@/stores/exp-calculator-store/exp-calculator-store'
+import { MAX_POKEMON_LEVEL } from 'sleepapi-common'
 import type { PropType } from 'vue'
 
 const STEP_TYPE_ITEMS: { value: ExpPlanStepType; title: string }[] = [
@@ -81,22 +156,35 @@ const STEP_TYPE_ITEMS: { value: ExpPlanStepType; title: string }[] = [
   { value: 'sleepExp', title: 'Sleep EXP' }
 ]
 
-const QUANTITY_LABELS: Record<ExpPlanStepType, string> = {
-  candySpend: 'Candies to spend',
-  miniCandyBoost: 'Weeks',
-  fullCandyBoost: 'Weeks',
-  napIsland: 'Days',
-  sleepExp: 'Nights'
+const UNIT_LABELS: Record<ExpPlanStepType, string> = {
+  candySpend: '',
+  miniCandyBoost: 'week',
+  fullCandyBoost: 'week',
+  napIsland: 'day',
+  sleepExp: 'night'
 }
 
-const TARGET_SUPPORTING_TYPES: ExpPlanStepType[] = ['candySpend', 'miniCandyBoost', 'fullCandyBoost']
+const QUANTITY_LABELS: Record<ExpPlanStepType, string> = {
+  candySpend: 'candies',
+  miniCandyBoost: 'candies',
+  fullCandyBoost: 'candies',
+  napIsland: 'days',
+  sleepExp: 'nights'
+}
 
 export default {
   name: 'ExpPlanStep',
+  components: {
+    NumberInput
+  },
   props: {
     result: {
       type: Object as PropType<ExpStepResult>,
       required: true
+    },
+    stepNumber: {
+      type: Number,
+      default: 1
     },
     isFirst: {
       type: Boolean,
@@ -108,12 +196,17 @@ export default {
     }
   },
   emits: ['move-up', 'move-down', 'remove', 'update'],
+  setup() {
+    const { isMobile } = useBreakpoint()
+    return { isMobile, MAX_POKEMON_LEVEL }
+  },
   data: () => ({
     stepTypeItems: STEP_TYPE_ITEMS
   }),
   computed: {
-    supportsTarget(): boolean {
-      return TARGET_SUPPORTING_TYPES.includes(this.result.step.type)
+    unitLabel(): string {
+      const label = UNIT_LABELS[this.result.step.type]
+      return this.result.units === 1 ? label : `${label}s`
     },
     quantityLabel(): string {
       return QUANTITY_LABELS[this.result.step.type as ExpPlanStepType]
@@ -127,47 +220,11 @@ export default {
       }
     },
     inputMode: {
-      get(): 'target' | 'quantity' {
-        return this.result.step.target != null ? 'target' : 'quantity'
+      get(): ExpPlanStepMode {
+        return this.result.step.mode
       },
-      set(value: 'target' | 'quantity') {
-        if (value === 'target') {
-          this.emitUpdate({ target: this.result.startingLevel + 1, quantity: undefined })
-        } else {
-          this.emitUpdate({ target: undefined, quantity: 1 })
-        }
-      }
-    },
-    targetValue: {
-      get(): number | undefined {
-        return this.result.step.target
-      },
-      set(value: number) {
-        this.emitUpdate({ target: value })
-      }
-    },
-    quantityValue: {
-      get(): number | undefined {
-        return this.result.step.quantity
-      },
-      set(value: number) {
-        this.emitUpdate({ quantity: value })
-      }
-    },
-    sleepScoreValue: {
-      get(): number {
-        return this.result.step.sleepScore ?? 100
-      },
-      set(value: number) {
-        this.emitUpdate({ sleepScore: value })
-      }
-    },
-    sleepExpBonusCountValue: {
-      get(): number {
-        return this.result.step.sleepExpBonusCount ?? 0
-      },
-      set(value: number) {
-        this.emitUpdate({ sleepExpBonusCount: value })
+      set(value: ExpPlanStepMode) {
+        this.emitUpdate({ mode: value })
       }
     }
   },
@@ -178,3 +235,39 @@ export default {
   }
 }
 </script>
+
+<style lang="scss" scoped>
+
+
+@media (min-width: $desktop) {
+  .step-type-select {
+    min-width: 220px;
+  }
+}
+
+.mode-toggle {
+  height: 32px;
+}
+
+.mode-toggle-btn {
+  min-width: 80px;
+}
+
+.number-field {
+  max-width: 72px;
+}
+
+.number-field :deep(input::placeholder) {
+  opacity: var(--v-medium-emphasis-opacity);
+}
+
+.cost-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.result-col {
+  min-height: 40px;
+}
+</style>

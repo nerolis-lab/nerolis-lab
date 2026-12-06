@@ -210,4 +210,43 @@ describe('NumberInput', () => {
     expect(validationWrapper.emitted('update-number')).toBeFalsy()
     expect(validationWrapper.emitted('update:modelValue')).toBeFalsy()
   })
+
+  describe('allowEmpty', () => {
+    it('emits undefined when a previously set value is cleared', async () => {
+      const emptyWrapper = mount(NumberInput, { props: { modelValue: 10, min: 5, allowEmpty: true } })
+
+      const input = emptyWrapper.find('input')
+      await input.setValue('')
+      await input.trigger('blur')
+
+      expect(emptyWrapper.emitted('update-number')).toEqual([[undefined]])
+      expect(emptyWrapper.emitted('update:modelValue')).toEqual([[undefined]])
+    })
+
+    it('does not emit when the value was already empty', async () => {
+      const emptyWrapper = mount(NumberInput, { props: { modelValue: undefined, allowEmpty: true } })
+
+      await emptyWrapper.find('input').trigger('blur')
+
+      expect(emptyWrapper.emitted('update-number')).toBeFalsy()
+    })
+
+    it('treats an empty value as valid against min/max rules', () => {
+      const emptyWrapper = mount(NumberInput, { props: { modelValue: undefined, min: 5, max: 15, allowEmpty: true } })
+
+      const rules = emptyWrapper.vm.combinedRules
+      expect(rules.every((rule) => rule('') === true)).toBe(true)
+      expect(typeof rules[0](3)).toBe('string')
+    })
+
+    it('still rejects an empty value without allowEmpty', async () => {
+      const strictWrapper = mount(NumberInput, { props: { modelValue: 10, min: 5 } })
+
+      const input = strictWrapper.find('input')
+      await input.setValue('')
+      await input.trigger('blur')
+
+      expect(strictWrapper.emitted('update-number')).toBeFalsy()
+    })
+  })
 })

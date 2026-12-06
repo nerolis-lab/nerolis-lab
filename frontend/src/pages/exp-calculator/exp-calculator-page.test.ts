@@ -20,10 +20,10 @@ describe('ExpCalculatorPage', () => {
     expect(wrapper.findComponent({ name: 'ExpPlan' }).exists()).toBe(true)
   })
 
-  it('seeds the plan with a first step matching the default target on load', () => {
+  it('seeds the plan with a default candy step on load', () => {
     const store = useExpCalculatorStore()
 
     expect(store.planSteps).toHaveLength(1)
-    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', target: store.targetLevel })
+    expect(store.stepResults[0]).toMatchObject({ target: 10, resultingLevel: 10 })
   })
 })
