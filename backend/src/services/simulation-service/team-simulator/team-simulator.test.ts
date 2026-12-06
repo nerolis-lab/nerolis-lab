@@ -655,6 +655,30 @@ describe('processTeamEnergyActivation', () => {
   });
 });
 
+describe('findTargetGroup', () => {
+  it.each([
+    { bias: 0, expectedIndex: 1 },
+    { bias: 1, expectedIndex: 2 }
+  ])('shall select the expected target with lowest-energy bias $bias', ({ bias, expectedIndex }) => {
+    const simulator = new TeamSimulator({
+      settings: mockSettings,
+      members: mockMembers.concat(mockMembers).concat(mockMembers),
+      iterations: 1
+    }) as any;
+
+    simulator.memberStates[0].recoverEnergy(50, simulator.memberStates[0]);
+    simulator.memberStates[1].recoverEnergy(30, simulator.memberStates[1]);
+    simulator.memberStates[2].recoverEnergy(10, simulator.memberStates[2]);
+    const randomValues = [0.8, 0.1, 0.5, 0.5];
+    vimic(simulator, 'rng', () => randomValues.shift()!);
+
+    const targets = simulator.findTargetGroup(1, bias);
+
+    expect(targets).toHaveLength(1);
+    expect(targets[0]).toBe(simulator.memberStates[expectedIndex]);
+  });
+});
+
 describe('maybeActivateTeamSkill (energy)', () => {
   it('shall heal all members without chanceToTargetLowest', () => {
     const simulator = new TeamSimulator({

@@ -1,3 +1,48 @@
+## [2.74.6](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.5...v2.74.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* **frontend:** filter Pokebox search by rolled instance ingredients ([ba9d738](https://github.com/nerolis-lab/nerolis-lab/commit/ba9d7382376ff39d63a73889dc255aebff3b5e1d))
+
+## [2.74.5](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.4...v2.74.5) (2026-11-30)
+
+## [2.74.4](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.3...v2.74.4) (2026-11-30)
+
+## [2.74.3](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.2...v2.74.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* **simulator:** added regression test for target selection ([3354188](https://github.com/nerolis-lab/nerolis-lab/commit/3354188e8c07a072bc45c6e6d8b0748d74d23f7b))
+* **simulator:** fixed extra helpful distribution ([c06ba64](https://github.com/nerolis-lab/nerolis-lab/commit/c06ba642ff6dd77971338687ff722b1151267b42))
+
+## [2.74.2](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.1...v2.74.2) (2026-11-22)
+
+
+### Bug Fixes
+
+* update name when evolving/devolving with nicknames off ([0dba611](https://github.com/nerolis-lab/nerolis-lab/commit/0dba611c71075a5f87501f0603aa22eddc1e41f4))
+
+## [2.74.1](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.0...v2.74.1) (2026-11-16)
+
+# [2.74.0](https://github.com/nerolis-lab/nerolis-lab/compare/v2.73.0...v2.74.0) (2026-11-16)
+
+
+### Features
+
+* add evolve and devolve buttons to pokemon input ([578dbd9](https://github.com/nerolis-lab/nerolis-lab/commit/578dbd99d4126bc7bb84268255f78437d9d4edf7))
+
+# [2.73.0](https://github.com/nerolis-lab/nerolis-lab/compare/v2.72.1...v2.73.0) (2026-11-16)
+
+
+### Features
+
+* add cottonee and whimsicott ([8f030dc](https://github.com/nerolis-lab/nerolis-lab/commit/8f030dc49a3465844723b75d69e9e98a5f0a2035))
+* **recipe:** add Snackable Nuts ingredient and three new recipes ([25d2d28](https://github.com/nerolis-lab/nerolis-lab/commit/25d2d28108df6ce5f79950f64b74f5d4b09ef5d0))
+
+## [2.72.1](https://github.com/nerolis-lab/nerolis-lab/compare/v2.72.0...v2.72.1) (2026-11-14)
+
 # [2.72.0](https://github.com/nerolis-lab/nerolis-lab/compare/v2.71.7...v2.72.0) (2026-11-02)
 
 
