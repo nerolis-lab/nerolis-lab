@@ -30,7 +30,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "rimraf": "^6.1.4",
-    "rollup": "^4.68.8",
+    "rollup": "^4.69.3",
     "typescript": "^6.0.3",
     "vimic": "^1.2.4",
     "vitest": "^5.1.2"
@@ -40,6 +40,6 @@
     "uuid": "~14.0.3"
   },
   "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "4.68.8"
+    "@rollup/rollup-linux-x64-gnu": "4.69.3"
   }
 }
