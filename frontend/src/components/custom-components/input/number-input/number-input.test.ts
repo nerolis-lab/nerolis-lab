@@ -249,4 +249,8 @@ describe('NumberInput', () => {
       expect(strictWrapper.emitted('update-number')).toBeFalsy()
     })
   })
+
+  it('turns off browser autocomplete suggestions', () => {
+    expect(wrapper.find('input').attributes('autocomplete')).toEqual('off')
+  })
 })

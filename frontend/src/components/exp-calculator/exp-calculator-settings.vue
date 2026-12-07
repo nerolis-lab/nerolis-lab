@@ -64,20 +64,41 @@
       </v-col>
     </v-row>
 
-    <ExpLevelSlider
-      :model-value="store.startingLevel"
-      label="Starting level"
-      :max="MAX_POKEMON_LEVEL"
-      class="mt-2"
-      @update:model-value="store.setStartingLevel"
-    />
+    <v-row dense class="flex-nowrap mt-2">
+      <v-col cols="5">
+        <PresetNumberInput
+          :model-value="store.startingLevel"
+          :presets="STARTING_LEVEL_PRESETS"
+          label="Starting level"
+          :max="MAX_POKEMON_LEVEL"
+          @update:model-value="store.setStartingLevel"
+        />
+      </v-col>
+      <v-col cols="7">
+        <NumberInput
+          :model-value="store.effectiveExpToNextLevel"
+          label="EXP to next level"
+          :placeholder="String(store.fullExpToNextLevel)"
+          persistent-placeholder
+          allow-empty
+          class="exp-input"
+          density="compact"
+          :show-status="false"
+          :min="1"
+          :max="store.fullExpToNextLevel"
+          :disabled="store.fullExpToNextLevel === 0"
+          @update-number="store.setExpToNextLevel"
+        />
+      </v-col>
+    </v-row>
   </v-card>
 </template>
 
 <script lang="ts">
 import ExpCurveToggle from '@/components/exp-calculator/exp-curve-toggle.vue'
-import ExpLevelSlider from '@/components/exp-calculator/exp-level-slider.vue'
 import ExpNatureToggle from '@/components/exp-calculator/exp-nature-toggle.vue'
+import NumberInput from '@/components/custom-components/input/number-input/number-input.vue'
+import PresetNumberInput from '@/components/custom-components/input/preset-number-input/preset-number-input.vue'
 import { useBreakpoint } from '@/composables/use-breakpoint/use-breakpoint'
 import { avatarImage } from '@/services/utils/image-utils'
 import { useDialogStore } from '@/stores/dialog-store/dialog-store'
@@ -85,18 +106,21 @@ import { useExpCalculatorStore } from '@/stores/exp-calculator-store/exp-calcula
 import { EXP_CURVES } from '@/types/exp/exp-curves'
 import { MAX_POKEMON_LEVEL, type PokemonInstance } from 'sleepapi-common'
 
+const STARTING_LEVEL_PRESETS = [10, 25, 30, 50, 60, 70]
+
 export default {
   name: 'ExpCalculatorSettings',
   components: {
     ExpCurveToggle,
-    ExpLevelSlider,
-    ExpNatureToggle
+    ExpNatureToggle,
+    NumberInput,
+    PresetNumberInput
   },
   setup() {
     const store = useExpCalculatorStore()
     const dialogStore = useDialogStore()
     const { isMobile } = useBreakpoint()
-    return { store, dialogStore, isMobile, MAX_POKEMON_LEVEL }
+    return { store, dialogStore, isMobile, MAX_POKEMON_LEVEL, STARTING_LEVEL_PRESETS }
   },
   computed: {
     compactTile(): boolean {
@@ -148,6 +172,10 @@ export default {
 
 .info-pill {
   max-width: 220px;
+}
+
+.exp-input :deep(input::placeholder) {
+  opacity: var(--v-medium-emphasis-opacity);
 }
 
 .setting-label {

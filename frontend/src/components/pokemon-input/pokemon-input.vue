@@ -49,7 +49,14 @@
 
     <v-row dense>
       <v-col cols="4" v-if="viewportWidth >= pokemonNameBreakpoint" class="flex-center">
-        <LevelButton :level="pokemonInstance.level" @update-level="updateLevel" />
+        <PresetNumberInput
+          :model-value="pokemonInstance.level"
+          :presets="LEVEL_PRESETS"
+          label="Level"
+          :max="MAX_LEVEL"
+          class="w-100 level-input"
+          @update:model-value="updateLevel"
+        />
       </v-col>
       <v-col :cols="viewportWidth >= pokemonNameBreakpoint ? 4 : 12" class="flex-center">
         <PokemonName :pokemon-instance="pokemonInstance" @update-name="updateName" />
@@ -67,7 +74,14 @@
 
     <v-row dense class="mt-2" v-if="viewportWidth < pokemonNameBreakpoint">
       <v-col cols="12" class="level-ribbon-container">
-        <LevelButton :level="pokemonInstance.level" @update-level="updateLevel" />
+        <PresetNumberInput
+          :model-value="pokemonInstance.level"
+          :presets="LEVEL_PRESETS"
+          label="Level"
+          :max="MAX_LEVEL"
+          class="w-100 level-input"
+          @update:model-value="updateLevel"
+        />
         <RibbonButton :pokemon-instance="pokemonInstance" @update-ribbon="updateRibbon" />
       </v-col>
     </v-row>
@@ -155,7 +169,7 @@ import CarrySizeDisplay from '@/components/pokemon-input/carry-size-display.vue'
 import EvolutionControl from '@/components/pokemon-input/evolution-control.vue'
 import GenderButton from '@/components/pokemon-input/gender-button.vue'
 import IngredientButton from '@/components/pokemon-input/ingredient-button.vue'
-import LevelButton from '@/components/pokemon-input/level-button.vue'
+import PresetNumberInput from '@/components/custom-components/input/preset-number-input/preset-number-input.vue'
 import MainskillButton from '@/components/pokemon-input/mainskill-button.vue'
 import SubskillButtons from '@/components/pokemon-input/menus/subskill-buttons.vue'
 import NatureButton from '@/components/pokemon-input/nature-button.vue'
@@ -177,13 +191,16 @@ import {
 } from 'sleepapi-common'
 import { defineComponent, nextTick, type PropType } from 'vue'
 
+const LEVEL_PRESETS = [25, 30, 50, 60, 70, 80]
+const MAX_LEVEL = 100
+
 export default defineComponent({
   name: 'PokemonInput',
   components: {
     SubskillButtons,
     PokemonButton,
     PokemonName,
-    LevelButton,
+    PresetNumberInput,
     CarrySizeDisplay,
     EvolutionControl,
     IngredientButton,
@@ -206,7 +223,7 @@ export default defineComponent({
 
     const pokemonNameBreakpoint = 600
 
-    return { teamStore, userStore, viewportWidth, pokemonNameBreakpoint }
+    return { teamStore, userStore, viewportWidth, pokemonNameBreakpoint, LEVEL_PRESETS, MAX_LEVEL }
   },
   data(this: { preSelectedPokemonInstance: PokemonInstance }) {
     const { pokemon: _, ...pokemonInstanceWithoutPokemon } = this.preSelectedPokemonInstance
@@ -306,6 +323,14 @@ export default defineComponent({
 </script>
 
 <style lang="scss">
+.level-input {
+  flex-basis: 85px;
+  flex-grow: 1;
+  flex-shrink: 0;
+  max-width: 150px;
+  text-align: center;
+}
+
 .validatable-section {
   border: 2px solid transparent; //to keep the section from moving when the error border is added
 }

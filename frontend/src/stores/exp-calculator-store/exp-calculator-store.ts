@@ -6,10 +6,14 @@ import {
   calculateLevelFromCandies,
   calculateNapIslandExp,
   calculateSleepExp,
+  CANDY_BOOST_EXP_MULTIPLIER,
   FULL_CANDY_BOOST_CANDIES_PER_WEEK,
+  FULL_CANDY_BOOST_SHARD_MULTIPLIER,
   getExpCurve,
+  getExpToNextLevel,
   MAX_POKEMON_LEVEL,
   MINI_CANDY_BOOST_CANDIES_PER_WEEK,
+  MINI_CANDY_BOOST_SHARD_MULTIPLIER,
   uuid,
   type ExpCurve,
   type PokemonInstance
@@ -19,6 +23,12 @@ export type ExpPlanStepType = 'candySpend' | 'miniCandyBoost' | 'fullCandyBoost'
 
 export type ExpPlanStepMode = 'target' | 'quantity'
 
+const DEFAULT_QUANTITIES: Partial<Record<ExpPlanStepType, number>> = { napIsland: 7 }
+
+export function defaultQuantity(type: ExpPlanStepType): number {
+  return DEFAULT_QUANTITIES[type] ?? 1
+}
+
 export interface ExpPlanStep {
   id: string
   type: ExpPlanStepType
@@ -27,6 +37,7 @@ export interface ExpPlanStep {
   quantity?: number // candies (candy steps) / days (nap island) / nights (sleep exp)
   sleepScore?: number // sleepExp only, 1-100, default 100
   sleepExpBonusCount?: number // sleepExp only
+  napIslandTicket?: boolean // napIsland only
 }
 
 export interface ExpStepResult {
@@ -44,6 +55,7 @@ export interface ExpCalculatorState {
   manualNatureModifier: number
   manualExpCurve: ExpCurve
   startingLevel: number
+  expToNextLevel?: number // EXP still needed for startingLevel + 1; unset means a fresh level
   planSteps: ExpPlanStep[]
 }
 
@@ -51,10 +63,22 @@ const defaultState = (attrs?: Partial<ExpCalculatorState>): ExpCalculatorState =
   pokemonInstance: undefined,
   manualNatureModifier: 1,
   manualExpCurve: 'normal',
-  startingLevel: 1,
+  startingLevel: 15, // most Pokemon are caught around level 15
+  expToNextLevel: undefined,
   planSteps: [],
   ...attrs
 })
+
+interface LevelProgress {
+  level: number
+  expToNextLevel?: number
+}
+
+interface StepOutcome extends LevelProgress {
+  candies: number
+  shards: number
+  units?: number
+}
 
 function effectiveTarget(step: ExpPlanStep, startingLevel: number): number | undefined {
   if (step.mode !== 'target') {
@@ -64,18 +88,23 @@ function effectiveTarget(step: ExpPlanStep, startingLevel: number): number | und
   return Math.min(Math.max(target, startingLevel + 1), MAX_POKEMON_LEVEL)
 }
 
-// smallest number of days/nights whose EXP gets from startingLevel to targetLevel
+// smallest number of days/nights whose EXP gets from the starting progress to targetLevel
 function unitsToReachLevel(
   expForUnits: (units: number) => number,
-  startingLevel: number,
+  start: LevelProgress,
   targetLevel: number,
   curve: ExpCurve
 ): number {
-  if (startingLevel >= targetLevel) {
+  if (start.level >= targetLevel) {
     return 0
   }
   const reaches = (units: number) =>
-    applyFixedExp({ startingLevel, curve, expGained: expForUnits(units) }).level >= targetLevel
+    applyFixedExp({
+      startingLevel: start.level,
+      expToNextLevel: start.expToNextLevel,
+      curve,
+      expGained: expForUnits(units)
+    }).level >= targetLevel
 
   let high = 1
   while (!reaches(high)) {
@@ -93,51 +122,53 @@ function unitsToReachLevel(
   return high
 }
 
-interface StepOutcome {
-  resultingLevel: number
-  candies: number
-  shards: number
-  units?: number
+interface CandyBoost {
+  candiesPerWeek: number
+  shardMultiplier: number
 }
 
-const BOOST_CANDIES_PER_WEEK: Partial<Record<ExpPlanStepType, number>> = {
-  miniCandyBoost: MINI_CANDY_BOOST_CANDIES_PER_WEEK,
-  fullCandyBoost: FULL_CANDY_BOOST_CANDIES_PER_WEEK
+const CANDY_BOOSTS: Partial<Record<ExpPlanStepType, CandyBoost>> = {
+  miniCandyBoost: {
+    candiesPerWeek: MINI_CANDY_BOOST_CANDIES_PER_WEEK,
+    shardMultiplier: MINI_CANDY_BOOST_SHARD_MULTIPLIER
+  },
+  fullCandyBoost: {
+    candiesPerWeek: FULL_CANDY_BOOST_CANDIES_PER_WEEK,
+    shardMultiplier: FULL_CANDY_BOOST_SHARD_MULTIPLIER
+  }
 }
 
 function simulateCandyStep(
   step: ExpPlanStep,
   target: number | undefined,
-  startingLevel: number,
+  start: LevelProgress,
   curve: ExpCurve,
   natureExpModifier: number
 ): StepOutcome {
-  const candiesPerWeek = BOOST_CANDIES_PER_WEEK[step.type]
-  const candyExpMultiplier = candiesPerWeek ? 2 : 1
-
-  let outcome: StepOutcome
-  if (target != null) {
-    const result = calculateCandiesToLevel({
-      startingLevel,
-      targetLevel: target,
-      curve,
-      natureExpModifier,
-      candyExpMultiplier
-    })
-    outcome = { resultingLevel: Math.max(target, startingLevel), candies: result.candies, shards: result.shards }
-  } else {
-    const result = calculateLevelFromCandies({
-      startingLevel,
-      curve,
-      natureExpModifier,
-      candyExpMultiplier,
-      candies: step.quantity ?? 1
-    })
-    outcome = { resultingLevel: result.level, candies: result.candiesUsed, shards: result.shardsUsed }
+  const boost = CANDY_BOOSTS[step.type]
+  const common = {
+    startingLevel: start.level,
+    expToNextLevel: start.expToNextLevel,
+    curve,
+    natureExpModifier,
+    candyExpMultiplier: boost ? CANDY_BOOST_EXP_MULTIPLIER : 1,
+    shardMultiplier: boost?.shardMultiplier ?? 1
   }
 
-  if (candiesPerWeek && outcome.candies > candiesPerWeek) {
-    outcome.units = Math.ceil(outcome.candies / candiesPerWeek)
+  const candies =
+    target != null
+      ? calculateCandiesToLevel({ ...common, targetLevel: target }).candies
+      : (step.quantity ?? defaultQuantity(step.type))
+  const result = calculateLevelFromCandies({ ...common, candies })
+
+  const outcome: StepOutcome = {
+    level: result.level,
+    expToNextLevel: result.expToNextLevel,
+    candies: result.candiesUsed,
+    shards: result.shardsUsed
+  }
+  if (boost && outcome.candies > boost.candiesPerWeek) {
+    outcome.units = Math.ceil(outcome.candies / boost.candiesPerWeek)
   }
   return outcome
 }
@@ -146,32 +177,46 @@ function simulateFixedExpStep(
   expForUnits: (units: number) => number,
   step: ExpPlanStep,
   target: number | undefined,
-  startingLevel: number,
+  start: LevelProgress,
   curve: ExpCurve
 ): StepOutcome {
-  const units = target != null ? unitsToReachLevel(expForUnits, startingLevel, target, curve) : (step.quantity ?? 1)
-  const result = applyFixedExp({ startingLevel, curve, expGained: expForUnits(units) })
-  return { resultingLevel: result.level, candies: 0, shards: 0, units: target != null ? units : undefined }
+  const units =
+    target != null
+      ? unitsToReachLevel(expForUnits, start, target, curve)
+      : (step.quantity ?? defaultQuantity(step.type))
+  const result = applyFixedExp({
+    startingLevel: start.level,
+    expToNextLevel: start.expToNextLevel,
+    curve,
+    expGained: expForUnits(units)
+  })
+  return {
+    level: result.level,
+    expToNextLevel: result.expToNextLevel,
+    candies: 0,
+    shards: 0,
+    units: target != null ? units : undefined
+  }
 }
 
 function simulateStep(
   step: ExpPlanStep,
-  startingLevel: number,
+  start: LevelProgress,
   curve: ExpCurve,
   natureExpModifier: number
 ): StepOutcome {
-  const target = effectiveTarget(step, startingLevel)
+  const target = effectiveTarget(step, start.level)
   switch (step.type) {
     case 'candySpend':
     case 'miniCandyBoost':
     case 'fullCandyBoost':
-      return simulateCandyStep(step, target, startingLevel, curve, natureExpModifier)
+      return simulateCandyStep(step, target, start, curve, natureExpModifier)
     case 'napIsland':
       return simulateFixedExpStep(
-        (days) => calculateNapIslandExp({ days, natureExpModifier }),
+        (days) => calculateNapIslandExp({ days, useTicket: step.napIslandTicket, natureExpModifier }),
         step,
         target,
-        startingLevel,
+        start,
         curve
       )
     case 'sleepExp':
@@ -185,7 +230,7 @@ function simulateStep(
           }),
         step,
         target,
-        startingLevel,
+        start,
         curve
       )
   }
@@ -199,28 +244,31 @@ export const useExpCalculatorStore = defineStore('expCalculator', {
     effectiveCurve: (state): ExpCurve =>
       state.pokemonInstance ? getExpCurve(state.pokemonInstance.pokemon) : state.manualExpCurve,
     canSaveSteps: (state): boolean => state.pokemonInstance?.saved === true,
+    fullExpToNextLevel(): number {
+      return this.startingLevel < MAX_POKEMON_LEVEL ? getExpToNextLevel(this.startingLevel, this.effectiveCurve) : 0
+    },
+    effectiveExpToNextLevel(): number | undefined {
+      if (this.expToNextLevel == null || this.fullExpToNextLevel === 0) {
+        return undefined
+      }
+      return Math.min(Math.max(this.expToNextLevel, 1), this.fullExpToNextLevel)
+    },
     stepResults(): ExpStepResult[] {
       const results: ExpStepResult[] = []
-      let level = this.startingLevel
+      let progress: LevelProgress = { level: this.startingLevel, expToNextLevel: this.effectiveExpToNextLevel }
 
       for (const step of this.planSteps) {
-        const startingLevel = level
-        const { resultingLevel, candies, shards, units } = simulateStep(
-          step,
-          startingLevel,
-          this.effectiveCurve,
-          this.effectiveNatureModifier
-        )
+        const outcome = simulateStep(step, progress, this.effectiveCurve, this.effectiveNatureModifier)
         results.push({
           step,
-          startingLevel,
-          target: effectiveTarget(step, startingLevel),
-          resultingLevel,
-          candies,
-          shards,
-          units
+          startingLevel: progress.level,
+          target: effectiveTarget(step, progress.level),
+          resultingLevel: outcome.level,
+          candies: outcome.candies,
+          shards: outcome.shards,
+          units: outcome.units
         })
-        level = resultingLevel
+        progress = { level: outcome.level, expToNextLevel: outcome.expToNextLevel }
       }
 
       return results
@@ -244,7 +292,14 @@ export const useExpCalculatorStore = defineStore('expCalculator', {
       }
     },
     setStartingLevel(level: number) {
-      this.startingLevel = level
+      const clamped = Math.min(Math.max(level, 1), MAX_POKEMON_LEVEL)
+      if (clamped !== this.startingLevel) {
+        this.expToNextLevel = undefined
+      }
+      this.startingLevel = clamped
+    },
+    setExpToNextLevel(exp?: number) {
+      this.expToNextLevel = exp
     },
     seedPlan() {
       if (this.planSteps.length === 0) {

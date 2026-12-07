@@ -27,11 +27,11 @@
         <span class="text-h4 font-weight-medium text-primary">Lv.{{ store.finalLevel }}</span>
       </v-row>
       <v-row no-gutters class="flex-center flex-nowrap mt-2">
-        <div class="flex-center">
+        <div v-if="store.totalCandies > 0" class="flex-center mx-3">
           <v-img src="/images/misc/candy.png" alt="candies" title="candies" class="total-icon" />
           <span class="text-h6 font-weight-medium ml-1">{{ store.totalCandies.toLocaleString() }}</span>
         </div>
-        <div class="flex-center ml-6">
+        <div v-if="store.totalShards > 0" class="flex-center mx-3">
           <v-img src="/images/unit/shard.png" alt="dream shards" title="dream shards" class="total-icon" />
           <span class="text-h6 font-weight-medium ml-1">{{ store.totalShards.toLocaleString() }}</span>
         </div>

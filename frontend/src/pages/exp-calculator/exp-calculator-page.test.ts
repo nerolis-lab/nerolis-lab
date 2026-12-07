@@ -24,6 +24,6 @@ describe('ExpCalculatorPage', () => {
     const store = useExpCalculatorStore()
 
     expect(store.planSteps).toHaveLength(1)
-    expect(store.stepResults[0]).toMatchObject({ target: 10, resultingLevel: 10 })
+    expect(store.stepResults[0]).toMatchObject({ startingLevel: 15, target: 25, resultingLevel: 25 })
   })
 })

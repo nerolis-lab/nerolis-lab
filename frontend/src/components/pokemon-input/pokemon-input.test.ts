@@ -46,11 +46,18 @@ describe('PokemonInput', () => {
   it('renders child components correctly', () => {
     expect(wrapper.findComponent({ name: 'PokemonButton' }).exists()).toBe(true)
     expect(wrapper.findComponent({ name: 'PokemonName' }).exists()).toBe(true)
-    expect(wrapper.findComponent({ name: 'LevelButton' }).exists()).toBe(true)
     expect(wrapper.findComponent({ name: 'CarrySizeDisplay' }).exists()).toBe(true)
     expect(wrapper.findComponent({ name: 'IngredientButton' }).exists()).toBe(true)
     expect(wrapper.findComponent({ name: 'MainskillButton' }).exists()).toBe(true)
     expect(wrapper.findComponent({ name: 'NatureButton' }).exists()).toBe(true)
+  })
+
+  it('edits the level with level presets up to 100', async () => {
+    const level = wrapper.findComponent({ name: 'PresetNumberInput' })
+
+    expect(level.props()).toMatchObject({ presets: [25, 30, 50, 60, 70, 80], max: 100, label: 'Level' })
+    await level.vm.$emit('update:modelValue', 42)
+    expect(wrapper.vm.pokemonInstance.level).toEqual(42)
   })
 
   it('toggles save state correctly if logged in', async () => {

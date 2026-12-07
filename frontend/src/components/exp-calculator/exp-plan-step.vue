@@ -60,22 +60,28 @@
       <v-col cols="auto" order="5" class="flex-left text-body-1">
         <template v-if="inputMode === 'target'">
           <span class="mr-1">Lv.</span>
-          <NumberInput
-            :model-value="result.step.target != null ? result.target : undefined"
-            :placeholder="String(result.target ?? '')"
-            persistent-placeholder
-            allow-empty
-            class="number-field"
-            density="compact"
-            :show-status="false"
-            :min="result.startingLevel + 1"
-            :max="MAX_POKEMON_LEVEL"
-            @update-number="(value?: number) => emitUpdate({ target: value })"
-          />
+          <div class="number-field">
+            <PresetNumberInput
+              :model-value="result.step.target != null ? result.target : undefined"
+              :placeholder="String(result.target ?? '')"
+              :presets="targetPresets"
+              :min="result.startingLevel + 1"
+              :max="MAX_POKEMON_LEVEL"
+              @update:model-value="(value: number) => emitUpdate({ target: value })"
+            />
+          </div>
         </template>
         <template v-else>
+          <div v-if="result.step.type === 'napIsland'" class="number-field">
+            <PresetNumberInput
+              :model-value="result.step.quantity ?? defaultQuantity(result.step.type)"
+              :presets="NAP_ISLAND_DAY_PRESETS"
+              @update:model-value="(value: number) => emitUpdate({ quantity: value })"
+            />
+          </div>
           <NumberInput
-            :model-value="result.step.quantity ?? 1"
+            v-else
+            :model-value="result.step.quantity ?? defaultQuantity(result.step.type)"
             class="number-field"
             density="compact"
             :show-status="false"
@@ -84,6 +90,17 @@
           />
           <span class="ml-1">{{ quantityLabel }}</span>
         </template>
+      </v-col>
+
+      <v-col v-if="result.step.type === 'napIsland'" cols="auto" order="6" class="flex-left">
+        <v-checkbox
+          :model-value="result.step.napIslandTicket ?? false"
+          label="Use ticket"
+          color="primary"
+          density="compact"
+          hide-details
+          @update:model-value="(value: boolean | null) => emitUpdate({ napIslandTicket: !!value })"
+        />
       </v-col>
 
       <template v-if="result.step.type === 'sleepExp'">
@@ -138,13 +155,16 @@
 
 <script lang="ts">
 import NumberInput from '@/components/custom-components/input/number-input/number-input.vue'
+import PresetNumberInput from '@/components/custom-components/input/preset-number-input/preset-number-input.vue'
 import { useBreakpoint } from '@/composables/use-breakpoint/use-breakpoint'
 import {
+  defaultQuantity,
   type ExpPlanStep,
   type ExpPlanStepMode,
   type ExpPlanStepType,
   type ExpStepResult
 } from '@/stores/exp-calculator-store/exp-calculator-store'
+import { EXP_LEVEL_MILESTONES } from '@/types/exp/exp-milestones'
 import { MAX_POKEMON_LEVEL } from 'sleepapi-common'
 import type { PropType } from 'vue'
 
@@ -155,6 +175,8 @@ const STEP_TYPE_ITEMS: { value: ExpPlanStepType; title: string }[] = [
   { value: 'napIsland', title: 'Nap island' },
   { value: 'sleepExp', title: 'Sleep EXP' }
 ]
+
+const NAP_ISLAND_DAY_PRESETS = [7, 14, 21, 28, 35, 42]
 
 const UNIT_LABELS: Record<ExpPlanStepType, string> = {
   candySpend: '',
@@ -175,7 +197,8 @@ const QUANTITY_LABELS: Record<ExpPlanStepType, string> = {
 export default {
   name: 'ExpPlanStep',
   components: {
-    NumberInput
+    NumberInput,
+    PresetNumberInput
   },
   props: {
     result: {
@@ -198,12 +221,15 @@ export default {
   emits: ['move-up', 'move-down', 'remove', 'update'],
   setup() {
     const { isMobile } = useBreakpoint()
-    return { isMobile, MAX_POKEMON_LEVEL }
+    return { defaultQuantity, isMobile, MAX_POKEMON_LEVEL, NAP_ISLAND_DAY_PRESETS }
   },
   data: () => ({
     stepTypeItems: STEP_TYPE_ITEMS
   }),
   computed: {
+    targetPresets(): number[] {
+      return EXP_LEVEL_MILESTONES.filter((level) => level > this.result.startingLevel)
+    },
     unitLabel(): string {
       const label = UNIT_LABELS[this.result.step.type]
       return this.result.units === 1 ? label : `${label}s`
@@ -216,7 +242,8 @@ export default {
         return this.result.step.type
       },
       set(value: ExpPlanStepType) {
-        this.emitUpdate({ type: value })
+        const sameUnit = QUANTITY_LABELS[value] === QUANTITY_LABELS[this.result.step.type]
+        this.emitUpdate(sameUnit ? { type: value } : { type: value, quantity: undefined })
       }
     },
     inputMode: {
@@ -254,6 +281,7 @@ export default {
 }
 
 .number-field {
+  width: 72px;
   max-width: 72px;
 }
 

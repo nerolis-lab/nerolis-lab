@@ -2,6 +2,7 @@
   <v-text-field
     v-model.number="internalValue"
     type="number"
+    autocomplete="off"
     :min="min"
     :max="max"
     :step="step"

@@ -5,6 +5,7 @@ import { mocks } from '@/vitest'
 import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { MAX_POKEMON_LEVEL } from 'sleepapi-common'
 import { nextTick } from 'vue'
 import { VBtn } from 'vuetify/components'
 
@@ -53,11 +54,28 @@ describe('ExpCalculatorSettings', () => {
     expect(store.pokemonInstance).toBeUndefined()
   })
 
-  it('updates the starting level from the slider', async () => {
+  it('updates the starting level from the level button', async () => {
     const store = useExpCalculatorStore()
 
-    await wrapper.findComponent({ name: 'ExpLevelSlider' }).vm.$emit('update:modelValue', 12)
+    const level = wrapper.findComponent({ name: 'PresetNumberInput' })
+    expect(level.props()).toMatchObject({
+      presets: [10, 25, 30, 50, 60, 70],
+      max: MAX_POKEMON_LEVEL,
+      label: 'Starting level'
+    })
+    await level.vm.$emit('update:modelValue', 12)
 
     expect(store.startingLevel).toEqual(12)
+  })
+
+  it('shows the full EXP for the level as a placeholder until remaining EXP is entered', async () => {
+    const store = useExpCalculatorStore()
+    const expInput = wrapper.findComponent({ name: 'NumberInput' })
+
+    expect(expInput.props('modelValue')).toBeUndefined()
+    expect(expInput.find('input').attributes('placeholder')).toEqual(String(store.fullExpToNextLevel))
+
+    await expInput.vm.$emit('update-number', 20)
+    expect(store.expToNextLevel).toEqual(20)
   })
 })
