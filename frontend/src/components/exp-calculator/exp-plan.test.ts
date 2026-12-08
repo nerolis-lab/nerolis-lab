@@ -40,14 +40,34 @@ describe('ExpPlan', () => {
     expect(wrapper.text()).not.toContain('Save this mon to your box')
   })
 
-  it('adds a default candySpend step directly, with no intermediate dialog', async () => {
+  it('adds a default candy step directly, with no intermediate dialog', async () => {
     const store = useExpCalculatorStore()
 
     await wrapper.find('button').trigger('click')
 
     expect(wrapper.findComponent({ name: 'VDialog' }).exists()).toBe(false)
     expect(store.planSteps).toHaveLength(1)
-    expect(store.planSteps[0]).toMatchObject({ type: 'candySpend', mode: 'quantity', quantity: 1 })
+    expect(store.planSteps[0]).toMatchObject({ type: 'candy', mode: 'target' })
+  })
+
+  it('shows the total EXP gained across the plan', async () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'napIsland', mode: 'quantity', quantity: 7 })
+    store.addStep({ type: 'sleepExp', mode: 'quantity', quantity: 2 })
+    await nextTick()
+
+    expect(wrapper.find('.plan-total').text()).toContain(`+${store.totalExp.toLocaleString()} EXP`)
+  })
+
+  it('fills a candy step boost to its target when asked', async () => {
+    const store = useExpCalculatorStore()
+    store.addStep({ type: 'candy', mode: 'target', target: 30 })
+    await nextTick()
+
+    await wrapper.findComponent({ name: 'ExpPlanStep' }).vm.$emit('fill', 'mini')
+
+    expect(store.planSteps[0].candies?.mini).toBeGreaterThan(0)
+    expect(store.stepResults[0].candyRows![2].candies).toEqual(0)
   })
 
   it('updates a step in place and reorders it alongside the others', async () => {
@@ -83,8 +103,8 @@ describe('ExpPlan', () => {
 
   it('shows the final level and total candy and shards across all steps', async () => {
     const store = useExpCalculatorStore()
-    store.addStep({ type: 'candySpend', mode: 'target', target: 10 })
-    store.addStep({ type: 'candySpend', mode: 'target', target: 20 })
+    store.addStep({ type: 'candy', mode: 'target', target: 10 })
+    store.addStep({ type: 'candy', mode: 'target', target: 20 })
     await nextTick()
 
     const [first, second] = store.stepResults

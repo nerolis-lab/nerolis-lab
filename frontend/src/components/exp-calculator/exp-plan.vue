@@ -18,9 +18,13 @@
       @move-down="store.moveStepDown(result.step.id)"
       @remove="store.removeStep(result.step.id)"
       @update="(changes) => store.updateStep(result.step.id, changes)"
+      @fill="(kind) => store.fillCandyToTarget(result.step.id, kind)"
     />
 
     <v-card v-if="store.stepResults.length > 0" class="frosted-glass pa-3 mt-2 plan-total" elevation="0">
+      <v-row no-gutters class="flex-center text-body-1 text-medium-emphasis">
+        +{{ store.totalExp.toLocaleString() }} EXP
+      </v-row>
       <v-row no-gutters class="flex-center flex-nowrap">
         <span class="text-h5">Lv.{{ store.startingLevel }}</span>
         <v-icon size="24" class="mx-2">mdi-arrow-right</v-icon>
@@ -55,7 +59,7 @@ export default {
   },
   methods: {
     addStep() {
-      this.store.addStep({ type: 'candySpend', mode: 'quantity', quantity: 1 })
+      this.store.addStep({ type: 'candy', mode: 'target' })
     }
   }
 }

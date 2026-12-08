@@ -1,3 +1,4 @@
+import ExpCandyRows from '@/components/exp-calculator/exp-candy-rows.vue'
 import ExpPlanStep from '@/components/exp-calculator/exp-plan-step.vue'
 import type { ExpStepResult } from '@/stores/exp-calculator-store/exp-calculator-store'
 import type { VueWrapper } from '@vue/test-utils'
@@ -11,10 +12,11 @@ describe('ExpPlanStep', () => {
   let wrapper: VueWrapper<InstanceType<typeof ExpPlanStep>>
 
   const mockResult: ExpStepResult = {
-    step: { id: 'step-1', type: 'candySpend', mode: 'target', target: 10 },
+    step: { id: 'step-1', type: 'candy', mode: 'target', target: 10 },
     startingLevel: 1,
     target: 10,
     resultingLevel: 10,
+    exp: 1234,
     candies: 123,
     shards: 456
   }
@@ -34,7 +36,7 @@ describe('ExpPlanStep', () => {
   })
 
   it('renders the step type and resulting levels', () => {
-    expect(wrapper.findComponent(VSelect).props('modelValue')).toEqual('candySpend')
+    expect(wrapper.findComponent(VSelect).props('modelValue')).toEqual('candy')
     expect(wrapper.text()).toContain('Lv.1')
     expect(wrapper.text()).toContain('Lv.10')
     expect(wrapper.text()).toContain('123')
@@ -60,7 +62,7 @@ describe('ExpPlanStep', () => {
   it('shows an untouched target as a placeholder instead of a value', () => {
     wrapper = mount(ExpPlanStep, {
       props: {
-        result: { ...mockResult, step: { id: 'step-1', type: 'candySpend', mode: 'target' }, target: 25 }
+        result: { ...mockResult, step: { id: 'step-1', type: 'candy', mode: 'target' }, target: 25 }
       }
     })
 
@@ -70,7 +72,6 @@ describe('ExpPlanStep', () => {
   })
 
   it.each([
-    ['fullCandyBoost', 'weeks'],
     ['napIsland', 'days'],
     ['sleepExp', 'nights']
   ] as const)('shows how long a %s step takes in %s', (type, label) => {
@@ -79,6 +80,10 @@ describe('ExpPlanStep', () => {
     })
 
     expect(wrapper.find('.result-col').text()).toContain(`3 ${label}`)
+  })
+
+  it('shows the EXP gained during the step', () => {
+    expect(wrapper.find('.result-col').text()).toMatch(/^\+1,234 EXP\s*Lv\.1/)
   })
 
   it('uses the singular label for a single night', () => {
@@ -135,16 +140,44 @@ describe('ExpPlanStep', () => {
     expect(wrapper.emitted('remove')).toHaveLength(1)
   })
 
-  it('resets the amount when the step type changes to a different unit', async () => {
+  it('resets the amount when the step type changes', async () => {
     await wrapper.findComponent(VSelect).setValue('napIsland')
 
     expect(wrapper.emitted('update')).toEqual([[{ type: 'napIsland', quantity: undefined }]])
   })
 
-  it('keeps the amount when switching between candy step types', async () => {
-    await wrapper.findComponent(VSelect).setValue('fullCandyBoost')
+  it('takes the candy on hand next to the step type, only for candy steps', async () => {
+    const candy = wrapper.findAllComponents(NumberInput).find((input) => input.classes().includes('candy-limit-field'))
+    expect(candy?.text()).toContain('Candy held')
 
-    expect(wrapper.emitted('update')).toEqual([[{ type: 'fullCandyBoost' }]])
+    await candy!.vm.$emit('update-number', 700)
+    expect(wrapper.emitted('update')).toEqual([[{ candyLimit: 700 }]])
+
+    wrapper = mount(ExpPlanStep, {
+      props: { result: { ...mockResult, step: { id: 'step-1', type: 'sleepExp', mode: 'quantity' } } }
+    })
+    expect(wrapper.find('.candy-limit-field').exists()).toBe(false)
+  })
+
+  it('offers one candy option alongside nap island and sleep EXP', () => {
+    const items = wrapper.findComponent(VSelect).props('items') as { title: string }[]
+
+    expect(items.map((item) => item.title)).toEqual(['Use candy', 'Nap island', 'Sleep EXP'])
+  })
+
+  it('shows the candy rows only for candy steps, passing their updates through', async () => {
+    const rows = wrapper.findComponent(ExpCandyRows)
+    expect(rows.exists()).toBe(true)
+
+    await rows.vm.$emit('update', { candyLimit: 700 })
+    await rows.vm.$emit('fill', 'mini')
+    expect(wrapper.emitted('update')).toEqual([[{ candyLimit: 700 }]])
+    expect(wrapper.emitted('fill')).toEqual([['mini']])
+
+    wrapper = mount(ExpPlanStep, {
+      props: { result: { ...mockResult, step: { id: 'step-1', type: 'napIsland', mode: 'quantity' } } }
+    })
+    expect(wrapper.findComponent(ExpCandyRows).exists()).toBe(false)
   })
 
   it('emits an update with the new target when the target field changes', async () => {
@@ -174,6 +207,7 @@ describe('ExpPlanStep', () => {
           },
           startingLevel: 5,
           resultingLevel: 6,
+          exp: 1234,
           candies: 0,
           shards: 0
         },

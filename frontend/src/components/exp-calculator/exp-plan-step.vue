@@ -1,7 +1,7 @@
 <template>
   <v-card class="frosted-glass pa-2 mt-2" elevation="0">
     <v-row dense class="flex-left flex-wrap">
-      <v-col :cols="isMobile ? 12 : 'auto'" order="2">
+      <v-col :cols="isMobile && result.step.type !== 'candy' ? 12 : undefined" order="2">
         <v-select
           v-model="stepType"
           :items="stepTypeItems"
@@ -12,6 +12,23 @@
           hide-details
         ></v-select>
       </v-col>
+
+      <v-col v-if="result.step.type === 'candy'" cols="auto" order="2">
+        <NumberInput
+          :model-value="result.step.candyLimit"
+          label="Candy held"
+          placeholder="any"
+          persistent-placeholder
+          allow-empty
+          class="candy-limit-field"
+          density="compact"
+          :show-status="false"
+          :min="0"
+          @update-number="(value?: number) => emitUpdate({ candyLimit: value })"
+        />
+      </v-col>
+
+      <v-col v-if="isMobile && result.step.type === 'candy'" cols="12" order="3" class="pa-0"></v-col>
 
       <v-col v-if="isMobile" order="8" class="flex-left">
         <span class="text-x-small text-medium-emphasis">Step {{ stepNumber }}</span>
@@ -71,7 +88,7 @@
             />
           </div>
         </template>
-        <template v-else>
+        <template v-else-if="result.step.type !== 'candy'">
           <div v-if="result.step.type === 'napIsland'" class="number-field">
             <PresetNumberInput
               :model-value="result.step.quantity ?? defaultQuantity(result.step.type)"
@@ -90,6 +107,10 @@
           />
           <span class="ml-1">{{ quantityLabel }}</span>
         </template>
+      </v-col>
+
+      <v-col v-if="result.step.type === 'candy'" cols="12" order="6">
+        <ExpCandyRows :result="result" @update="emitUpdate" @fill="(kind: CandyBoostKind) => $emit('fill', kind)" />
       </v-col>
 
       <v-col v-if="result.step.type === 'napIsland'" cols="auto" order="6" class="flex-left">
@@ -132,21 +153,25 @@
 
       <v-spacer v-if="!isMobile" class="order-10"></v-spacer>
 
-      <v-col :cols="isMobile ? 12 : 'auto'" :order="isMobile ? 7 : 11" class="flex-right flex-nowrap result-col">
-        <span class="text-no-wrap">Lv.{{ result.startingLevel }}</span>
-        <v-icon size="18" class="mx-1">mdi-arrow-right</v-icon>
-        <span class="text-no-wrap font-weight-medium">Lv.{{ result.resultingLevel }}</span>
-        <span v-if="result.units != null" class="text-no-wrap font-weight-medium ml-4">
-          {{ result.units.toLocaleString() }} {{ unitLabel }}
-        </span>
-
-        <div v-if="result.candies > 0" class="flex-center ml-4">
-          <v-img src="/images/misc/candy.png" alt="candies" title="candies" class="cost-icon" />
-          <span class="font-weight-medium ml-1">{{ result.candies.toLocaleString() }}</span>
+      <v-col :cols="isMobile ? 12 : 'auto'" :order="isMobile ? 7 : 11" class="flex-column result-col">
+        <div class="flex-right flex-wrap">
+          <span class="text-no-wrap text-medium-emphasis mr-3">+{{ result.exp.toLocaleString() }} EXP</span>
+          <span class="text-no-wrap">Lv.{{ result.startingLevel }}</span>
+          <v-icon size="18" class="mx-1">mdi-arrow-right</v-icon>
+          <span class="text-no-wrap font-weight-medium">Lv.{{ result.resultingLevel }}</span>
         </div>
-        <div v-if="result.shards > 0" class="flex-center ml-3">
-          <v-img src="/images/unit/shard.png" alt="dream shards" title="dream shards" class="cost-icon" />
-          <span class="font-weight-medium ml-1">{{ result.shards.toLocaleString() }}</span>
+        <div v-if="hasCosts" class="flex-right flex-wrap result-costs">
+          <span v-if="result.units != null" class="text-no-wrap font-weight-medium">
+            {{ result.units.toLocaleString() }} {{ unitLabel }}
+          </span>
+          <div v-if="result.candies > 0" class="flex-center">
+            <v-img src="/images/misc/candy.png" alt="candies" title="candies" class="cost-icon" />
+            <span class="font-weight-medium ml-1">{{ result.candies.toLocaleString() }}</span>
+          </div>
+          <div v-if="result.shards > 0" class="flex-center">
+            <v-img src="/images/unit/shard.png" alt="dream shards" title="dream shards" class="cost-icon" />
+            <span class="font-weight-medium ml-1">{{ result.shards.toLocaleString() }}</span>
+          </div>
         </div>
       </v-col>
     </v-row>
@@ -154,11 +179,13 @@
 </template>
 
 <script lang="ts">
+import ExpCandyRows from '@/components/exp-calculator/exp-candy-rows.vue'
 import NumberInput from '@/components/custom-components/input/number-input/number-input.vue'
 import PresetNumberInput from '@/components/custom-components/input/preset-number-input/preset-number-input.vue'
 import { useBreakpoint } from '@/composables/use-breakpoint/use-breakpoint'
 import {
   defaultQuantity,
+  type CandyBoostKind,
   type ExpPlanStep,
   type ExpPlanStepMode,
   type ExpPlanStepType,
@@ -169,9 +196,7 @@ import { MAX_POKEMON_LEVEL } from 'sleepapi-common'
 import type { PropType } from 'vue'
 
 const STEP_TYPE_ITEMS: { value: ExpPlanStepType; title: string }[] = [
-  { value: 'candySpend', title: 'Spend candy normally' },
-  { value: 'miniCandyBoost', title: 'Mini candy boost' },
-  { value: 'fullCandyBoost', title: 'Full candy boost' },
+  { value: 'candy', title: 'Use candy' },
   { value: 'napIsland', title: 'Nap island' },
   { value: 'sleepExp', title: 'Sleep EXP' }
 ]
@@ -179,17 +204,13 @@ const STEP_TYPE_ITEMS: { value: ExpPlanStepType; title: string }[] = [
 const NAP_ISLAND_DAY_PRESETS = [7, 14, 21, 28, 35, 42]
 
 const UNIT_LABELS: Record<ExpPlanStepType, string> = {
-  candySpend: '',
-  miniCandyBoost: 'week',
-  fullCandyBoost: 'week',
+  candy: '',
   napIsland: 'day',
   sleepExp: 'night'
 }
 
 const QUANTITY_LABELS: Record<ExpPlanStepType, string> = {
-  candySpend: 'candies',
-  miniCandyBoost: 'candies',
-  fullCandyBoost: 'candies',
+  candy: 'candies',
   napIsland: 'days',
   sleepExp: 'nights'
 }
@@ -197,6 +218,7 @@ const QUANTITY_LABELS: Record<ExpPlanStepType, string> = {
 export default {
   name: 'ExpPlanStep',
   components: {
+    ExpCandyRows,
     NumberInput,
     PresetNumberInput
   },
@@ -218,7 +240,7 @@ export default {
       default: false
     }
   },
-  emits: ['move-up', 'move-down', 'remove', 'update'],
+  emits: ['move-up', 'move-down', 'remove', 'update', 'fill'],
   setup() {
     const { isMobile } = useBreakpoint()
     return { defaultQuantity, isMobile, MAX_POKEMON_LEVEL, NAP_ISLAND_DAY_PRESETS }
@@ -227,6 +249,9 @@ export default {
     stepTypeItems: STEP_TYPE_ITEMS
   }),
   computed: {
+    hasCosts(): boolean {
+      return this.result.units != null || this.result.candies > 0 || this.result.shards > 0
+    },
     targetPresets(): number[] {
       return EXP_LEVEL_MILESTONES.filter((level) => level > this.result.startingLevel)
     },
@@ -242,8 +267,7 @@ export default {
         return this.result.step.type
       },
       set(value: ExpPlanStepType) {
-        const sameUnit = QUANTITY_LABELS[value] === QUANTITY_LABELS[this.result.step.type]
-        this.emitUpdate(sameUnit ? { type: value } : { type: value, quantity: undefined })
+        this.emitUpdate({ type: value, quantity: undefined })
       }
     },
     inputMode: {
@@ -280,6 +304,14 @@ export default {
   min-width: 80px;
 }
 
+.candy-limit-field {
+  width: 96px;
+}
+
+.candy-limit-field :deep(input::placeholder) {
+  opacity: var(--v-medium-emphasis-opacity);
+}
+
 .number-field {
   width: 72px;
   max-width: 72px;
@@ -296,6 +328,11 @@ export default {
 }
 
 .result-col {
+  align-items: flex-end;
   min-height: 40px;
+}
+
+.result-costs {
+  gap: 4px 12px;
 }
 </style>

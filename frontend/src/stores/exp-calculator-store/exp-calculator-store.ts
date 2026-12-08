@@ -11,6 +11,7 @@ import {
   FULL_CANDY_BOOST_SHARD_MULTIPLIER,
   getExpCurve,
   getExpToNextLevel,
+  getTotalExp,
   MAX_POKEMON_LEVEL,
   MINI_CANDY_BOOST_CANDIES_PER_WEEK,
   MINI_CANDY_BOOST_SHARD_MULTIPLIER,
@@ -19,7 +20,14 @@ import {
   type PokemonInstance
 } from 'sleepapi-common'
 
-export type ExpPlanStepType = 'candySpend' | 'miniCandyBoost' | 'fullCandyBoost' | 'napIsland' | 'sleepExp'
+export type ExpPlanStepType = 'candy' | 'napIsland' | 'sleepExp'
+
+export type CandyKind = 'full' | 'mini' | 'normal'
+
+export type CandyBoostKind = Exclude<CandyKind, 'normal'>
+
+// boosted candy first: its extra shard cost is smallest at low levels, and full costs the most extra
+export const CANDY_KINDS_IN_ORDER: CandyKind[] = ['full', 'mini', 'normal']
 
 export type ExpPlanStepMode = 'target' | 'quantity'
 
@@ -34,7 +42,9 @@ export interface ExpPlanStep {
   type: ExpPlanStepType
   mode: ExpPlanStepMode
   target?: number // user-entered; unset means the next level milestone
-  quantity?: number // candies (candy steps) / days (nap island) / nights (sleep exp)
+  quantity?: number // days (nap island) / nights (sleep exp)
+  candies?: Partial<Record<CandyKind, number>> // candy; in target mode only the boost rows are used
+  candyLimit?: number // candy on hand; unset means unlimited
   sleepScore?: number // sleepExp only, 1-100, default 100
   sleepExpBonusCount?: number // sleepExp only
   napIslandTicket?: boolean // napIsland only
@@ -43,11 +53,25 @@ export interface ExpPlanStep {
 export interface ExpStepResult {
   step: ExpPlanStep
   startingLevel: number
+  startExpToNextLevel?: number // EXP still needed at startingLevel when this step begins
   target?: number // step.target (or the next milestone) raised to at least the level after startingLevel
   resultingLevel: number
+  exp: number // EXP that counts toward levels; anything past the level cap is not counted
   candies: number
   shards: number
-  units?: number // weeks a candy boost step takes (when over one week), or days/nights a target-mode nap island or sleep EXP step needs
+  units?: number // days/nights a target-mode nap island or sleep EXP step needs
+  candyRows?: CandyRowResult[] // candy only, one per kind in CANDY_KINDS_IN_ORDER
+  shortfall?: number // candy target mode: candies missing from candyLimit to reach the target
+}
+
+export interface CandyRowResult {
+  kind: CandyKind
+  candies: number
+  shards: number
+  startingLevel: number
+  resultingLevel: number
+  exp: number
+  weeks?: number // boost rows, when over one week
 }
 
 export interface ExpCalculatorState {
@@ -78,6 +102,8 @@ interface StepOutcome extends LevelProgress {
   candies: number
   shards: number
   units?: number
+  candyRows?: CandyRowResult[]
+  shortfall?: number
 }
 
 function effectiveTarget(step: ExpPlanStep, startingLevel: number): number | undefined {
@@ -127,50 +153,138 @@ interface CandyBoost {
   shardMultiplier: number
 }
 
-const CANDY_BOOSTS: Partial<Record<ExpPlanStepType, CandyBoost>> = {
-  miniCandyBoost: {
-    candiesPerWeek: MINI_CANDY_BOOST_CANDIES_PER_WEEK,
-    shardMultiplier: MINI_CANDY_BOOST_SHARD_MULTIPLIER
-  },
-  fullCandyBoost: {
-    candiesPerWeek: FULL_CANDY_BOOST_CANDIES_PER_WEEK,
-    shardMultiplier: FULL_CANDY_BOOST_SHARD_MULTIPLIER
+const CANDY_BOOSTS: Record<CandyBoostKind, CandyBoost> = {
+  mini: { candiesPerWeek: MINI_CANDY_BOOST_CANDIES_PER_WEEK, shardMultiplier: MINI_CANDY_BOOST_SHARD_MULTIPLIER },
+  full: { candiesPerWeek: FULL_CANDY_BOOST_CANDIES_PER_WEEK, shardMultiplier: FULL_CANDY_BOOST_SHARD_MULTIPLIER }
+}
+
+type CandySplit = Partial<Record<CandyKind, number>>
+
+interface CandyContext {
+  curve: ExpCurve
+  natureExpModifier: number
+}
+
+function candyParams(kind: CandyKind, start: LevelProgress, context: CandyContext) {
+  const boost = kind === 'normal' ? undefined : CANDY_BOOSTS[kind]
+  return {
+    startingLevel: start.level,
+    expToNextLevel: start.expToNextLevel,
+    ...context,
+    candyExpMultiplier: boost ? CANDY_BOOST_EXP_MULTIPLIER : 1,
+    shardMultiplier: boost?.shardMultiplier ?? 1
   }
+}
+
+function candiesToTarget(kind: CandyKind, start: LevelProgress, target: number, context: CandyContext): number {
+  if (start.level >= target) {
+    return 0
+  }
+  return calculateCandiesToLevel({ ...candyParams(kind, start, context), targetLevel: target }).candies
+}
+
+function expBetween(start: LevelProgress, end: LevelProgress, curve: ExpCurve): number {
+  return getTotalExp(end.level, curve, end.expToNextLevel) - getTotalExp(start.level, curve, start.expToNextLevel)
+}
+
+function spendCandies(kind: CandyKind, candies: number, start: LevelProgress, context: CandyContext) {
+  const result = calculateLevelFromCandies({ ...candyParams(kind, start, context), candies })
+  const boost = kind === 'normal' ? undefined : CANDY_BOOSTS[kind]
+  const row: CandyRowResult = {
+    kind,
+    candies: result.candiesUsed,
+    shards: result.shardsUsed,
+    startingLevel: start.level,
+    resultingLevel: result.level,
+    exp: expBetween(start, result, context.curve)
+  }
+  if (boost && row.candies > boost.candiesPerWeek) {
+    row.weeks = Math.ceil(row.candies / boost.candiesPerWeek)
+  }
+  return { row, progress: { level: result.level, expToNextLevel: result.expToNextLevel } }
+}
+
+function progressAfterBoosts(split: CandySplit, start: LevelProgress, context: CandyContext): LevelProgress {
+  let progress = start
+  for (const kind of CANDY_KINDS_IN_ORDER) {
+    if (kind !== 'normal') {
+      progress = spendCandies(kind, split[kind] ?? 0, progress, context).progress
+    }
+  }
+  return progress
+}
+
+// typed boost candy is spent first; normal candy makes up the rest of the way to the target
+function planCandyToTarget(step: ExpPlanStep, start: LevelProgress, target: number, context: CandyContext): CandySplit {
+  const boosts: CandySplit = { full: step.candies?.full ?? 0, mini: step.candies?.mini ?? 0 }
+  return { ...boosts, normal: candiesToTarget('normal', progressAfterBoosts(boosts, start, context), target, context) }
+}
+
+function smallestMatching(low: number, high: number, matches: (value: number) => boolean): number {
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2)
+    if (matches(mid)) {
+      high = mid
+    } else {
+      low = mid + 1
+    }
+  }
+  return high
+}
+
+// fewest candies of one boost (other boost row kept) that reach the target alone, or within the candy on hand once topped up with normal candy
+export function candiesToFill(
+  kind: CandyBoostKind,
+  step: ExpPlanStep,
+  start: LevelProgress,
+  target: number,
+  context: CandyContext
+): number {
+  const planWith = (amount: number) =>
+    planCandyToTarget({ ...step, candies: { ...step.candies, [kind]: amount } }, start, target, context)
+  const totalWith = (amount: number) => {
+    const split = planWith(amount)
+    return (split.full ?? 0) + (split.mini ?? 0) + (split.normal ?? 0)
+  }
+
+  // past this amount, more boost only adds candy
+  const boostAlone = smallestMatching(
+    0,
+    candiesToTarget(kind, start, target, context),
+    (amount) => planWith(amount).normal === 0
+  )
+  const limit = step.candyLimit
+  if (limit == null || totalWith(boostAlone) > limit) {
+    return boostAlone
+  }
+  return smallestMatching(0, boostAlone, (amount) => totalWith(amount) <= limit)
 }
 
 function simulateCandyStep(
   step: ExpPlanStep,
   target: number | undefined,
   start: LevelProgress,
-  curve: ExpCurve,
-  natureExpModifier: number
+  context: CandyContext
 ): StepOutcome {
-  const boost = CANDY_BOOSTS[step.type]
-  const common = {
-    startingLevel: start.level,
-    expToNextLevel: start.expToNextLevel,
-    curve,
-    natureExpModifier,
-    candyExpMultiplier: boost ? CANDY_BOOST_EXP_MULTIPLIER : 1,
-    shardMultiplier: boost?.shardMultiplier ?? 1
+  const split = target != null ? planCandyToTarget(step, start, target, context) : (step.candies ?? {})
+
+  const candyRows: CandyRowResult[] = []
+  let progress = start
+  for (const kind of CANDY_KINDS_IN_ORDER) {
+    const spent = spendCandies(kind, split[kind] ?? 0, progress, context)
+    candyRows.push(spent.row)
+    progress = spent.progress
   }
 
-  const candies =
-    target != null
-      ? calculateCandiesToLevel({ ...common, targetLevel: target }).candies
-      : (step.quantity ?? defaultQuantity(step.type))
-  const result = calculateLevelFromCandies({ ...common, candies })
-
-  const outcome: StepOutcome = {
-    level: result.level,
-    expToNextLevel: result.expToNextLevel,
-    candies: result.candiesUsed,
-    shards: result.shardsUsed
+  const candies = candyRows.reduce((sum, row) => sum + row.candies, 0)
+  const limit = step.candyLimit
+  return {
+    ...progress,
+    candies,
+    shards: candyRows.reduce((sum, row) => sum + row.shards, 0),
+    candyRows,
+    shortfall: limit != null && candies > limit ? candies - limit : undefined
   }
-  if (boost && outcome.candies > boost.candiesPerWeek) {
-    outcome.units = Math.ceil(outcome.candies / boost.candiesPerWeek)
-  }
-  return outcome
 }
 
 function simulateFixedExpStep(
@@ -207,10 +321,8 @@ function simulateStep(
 ): StepOutcome {
   const target = effectiveTarget(step, start.level)
   switch (step.type) {
-    case 'candySpend':
-    case 'miniCandyBoost':
-    case 'fullCandyBoost':
-      return simulateCandyStep(step, target, start, curve, natureExpModifier)
+    case 'candy':
+      return simulateCandyStep(step, target, start, { curve, natureExpModifier })
     case 'napIsland':
       return simulateFixedExpStep(
         (days) => calculateNapIslandExp({ days, useTicket: step.napIslandTicket, natureExpModifier }),
@@ -259,19 +371,27 @@ export const useExpCalculatorStore = defineStore('expCalculator', {
 
       for (const step of this.planSteps) {
         const outcome = simulateStep(step, progress, this.effectiveCurve, this.effectiveNatureModifier)
+        const end = { level: outcome.level, expToNextLevel: outcome.expToNextLevel }
         results.push({
           step,
           startingLevel: progress.level,
+          startExpToNextLevel: progress.expToNextLevel,
           target: effectiveTarget(step, progress.level),
           resultingLevel: outcome.level,
+          exp: expBetween(progress, end, this.effectiveCurve),
           candies: outcome.candies,
           shards: outcome.shards,
-          units: outcome.units
+          units: outcome.units,
+          candyRows: outcome.candyRows,
+          shortfall: outcome.shortfall
         })
-        progress = { level: outcome.level, expToNextLevel: outcome.expToNextLevel }
+        progress = end
       }
 
       return results
+    },
+    totalExp(): number {
+      return this.stepResults.reduce((sum, result) => sum + result.exp, 0)
     },
     totalCandies(): number {
       return this.stepResults.reduce((sum, result) => sum + result.candies, 0)
@@ -298,12 +418,22 @@ export const useExpCalculatorStore = defineStore('expCalculator', {
       }
       this.startingLevel = clamped
     },
+    fillCandyToTarget(id: string, kind: CandyBoostKind) {
+      const result = this.stepResults.find((r) => r.step.id === id)
+      if (!result || result.target == null) {
+        return
+      }
+      const start = { level: result.startingLevel, expToNextLevel: result.startExpToNextLevel }
+      const context = { curve: this.effectiveCurve, natureExpModifier: this.effectiveNatureModifier }
+      const amount = candiesToFill(kind, result.step, start, result.target, context)
+      this.updateStep(id, { candies: { ...result.step.candies, [kind]: amount } })
+    },
     setExpToNextLevel(exp?: number) {
       this.expToNextLevel = exp
     },
     seedPlan() {
       if (this.planSteps.length === 0) {
-        this.addStep({ type: 'candySpend', mode: 'target' })
+        this.addStep({ type: 'candy', mode: 'target' })
       }
     },
     addStep(step: Omit<ExpPlanStep, 'id'>) {
