@@ -3,6 +3,7 @@ export * from './berry';
 export * from './changelog';
 export * from './constants';
 export * from './events';
+export * as exp from './exp';
 export * from './expert-mode';
 export * from './friend';
 export * from './gender';

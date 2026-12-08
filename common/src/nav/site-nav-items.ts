@@ -31,6 +31,13 @@ export const SITE_NAV_ITEMS: readonly SiteNavItem[] = [
     icon: 'mdi-compare-horizontal',
     spa: true
   },
+  {
+    id: 'exp-calculator',
+    label: 'Exp Calc',
+    path: '/exp-calculator',
+    icon: 'mdi-chart-line',
+    spa: true
+  },
   // {
   //   id: 'tierlist',
   //   label: 'Tier lists',
