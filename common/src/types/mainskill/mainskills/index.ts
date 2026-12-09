@@ -15,5 +15,6 @@ export * from './ingredient-draw-s';
 export * from './ingredient-magnet-s';
 export * from './metronome';
 export * from './skill-copy';
+export * from './skillful-help-s';
 export * from './tasty-chance-s';
 export * from './versatile';

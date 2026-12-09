@@ -958,6 +958,141 @@ exports[`COMPLETE_POKEDEX > shall not change ARCANINE unexpectedly 1`] = `
 }
 `;
 
+exports[`COMPLETE_POKEDEX > shall not change ARCANINE_HISUIAN unexpectedly 1`] = `
+{
+  "berry": {
+    "name": "SITRUS",
+    "type": "rock",
+    "value": 30,
+  },
+  "carrySize": 17,
+  "displayName": "Arcanine (Hisuian Form)",
+  "evolvesFrom": "GROWLITHE_HISUIAN",
+  "evolvesInto": [],
+  "frequency": 2600,
+  "genders": {
+    "female": 0.25,
+    "male": 0.75,
+  },
+  "ingredient0": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "longName": "Fiery Herb",
+        "name": "Herb",
+        "taxedValue": 49.4,
+        "value": 130,
+      },
+    },
+  ],
+  "ingredient30": [
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Fiery Herb",
+        "name": "Herb",
+        "taxedValue": 49.4,
+        "value": 130,
+      },
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Tasty Mushroom",
+        "name": "Mushroom",
+        "taxedValue": 81.5,
+        "value": 167,
+      },
+    },
+  ],
+  "ingredient60": [
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Fiery Herb",
+        "name": "Herb",
+        "taxedValue": 49.4,
+        "value": 130,
+      },
+    },
+    {
+      "amount": 3,
+      "ingredient": {
+        "longName": "Tasty Mushroom",
+        "name": "Mushroom",
+        "taxedValue": 81.5,
+        "value": 167,
+      },
+    },
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Warming Ginger",
+        "name": "Ginger",
+        "taxedValue": 34.7,
+        "value": 109,
+      },
+    },
+  ],
+  "ingredientPercentage": 13.9,
+  "name": "ARCANINE_HISUIAN",
+  "pityProcThreshold": 55,
+  "pokedexNumber": 59,
+  "previousEvolutions": 1,
+  "remainingEvolutions": 0,
+  "shinyLocked": undefined,
+  "skill": {
+    "RP": [
+      880,
+      1251,
+      1726,
+      2383,
+      3290,
+      4546,
+      5843,
+    ],
+    "activations": {
+      "helps": {
+        "amount": [Function],
+        "unit": "helps",
+      },
+      "skillHelps": {
+        "amount": [Function],
+        "unit": "skill helps",
+      },
+    },
+    "description": [Function],
+    "frontendComponentName": undefined,
+    "helpAmounts": [
+      3,
+      3,
+      4,
+      4,
+      5,
+      6,
+      7,
+    ],
+    "image": "skillfulhelp",
+    "name": "Skillful Help S",
+    "skillHelpAmounts": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+    ],
+    "targeting": {
+      "chanceToTargetLowestMembers": 0,
+      "numMonsTargeted": 1,
+    },
+  },
+  "skillPercentage": 5.1,
+  "specialty": "skill",
+}
+`;
+
 exports[`COMPLETE_POKEDEX > shall not change ARON unexpectedly 1`] = `
 {
   "berry": {
@@ -15140,6 +15275,142 @@ exports[`COMPLETE_POKEDEX > shall not change GROWLITHE unexpectedly 1`] = `
     },
   },
   "skillPercentage": 5,
+  "specialty": "skill",
+}
+`;
+
+exports[`COMPLETE_POKEDEX > shall not change GROWLITHE_HISUIAN unexpectedly 1`] = `
+{
+  "berry": {
+    "name": "SITRUS",
+    "type": "rock",
+    "value": 30,
+  },
+  "carrySize": 9,
+  "displayName": "Growlithe (Hisuian Form)",
+  "evolvesFrom": undefined,
+  "evolvesInto": [
+    "ARCANINE_HISUIAN",
+  ],
+  "frequency": 4400,
+  "genders": {
+    "female": 0.25,
+    "male": 0.75,
+  },
+  "ingredient0": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "longName": "Fiery Herb",
+        "name": "Herb",
+        "taxedValue": 49.4,
+        "value": 130,
+      },
+    },
+  ],
+  "ingredient30": [
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Fiery Herb",
+        "name": "Herb",
+        "taxedValue": 49.4,
+        "value": 130,
+      },
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Tasty Mushroom",
+        "name": "Mushroom",
+        "taxedValue": 81.5,
+        "value": 167,
+      },
+    },
+  ],
+  "ingredient60": [
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Fiery Herb",
+        "name": "Herb",
+        "taxedValue": 49.4,
+        "value": 130,
+      },
+    },
+    {
+      "amount": 3,
+      "ingredient": {
+        "longName": "Tasty Mushroom",
+        "name": "Mushroom",
+        "taxedValue": 81.5,
+        "value": 167,
+      },
+    },
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Warming Ginger",
+        "name": "Ginger",
+        "taxedValue": 34.7,
+        "value": 109,
+      },
+    },
+  ],
+  "ingredientPercentage": 14.1,
+  "name": "GROWLITHE_HISUIAN",
+  "pityProcThreshold": 32,
+  "pokedexNumber": 58,
+  "previousEvolutions": 0,
+  "remainingEvolutions": 1,
+  "skill": {
+    "RP": [
+      880,
+      1251,
+      1726,
+      2383,
+      3290,
+      4546,
+      5843,
+    ],
+    "activations": {
+      "helps": {
+        "amount": [Function],
+        "unit": "helps",
+      },
+      "skillHelps": {
+        "amount": [Function],
+        "unit": "skill helps",
+      },
+    },
+    "description": [Function],
+    "frontendComponentName": undefined,
+    "helpAmounts": [
+      3,
+      3,
+      4,
+      4,
+      5,
+      6,
+      7,
+    ],
+    "image": "skillfulhelp",
+    "name": "Skillful Help S",
+    "skillHelpAmounts": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+    ],
+    "targeting": {
+      "chanceToTargetLowestMembers": 0,
+      "numMonsTargeted": 1,
+    },
+  },
+  "skillPercentage": 4.9,
   "specialty": "skill",
 }
 `;
