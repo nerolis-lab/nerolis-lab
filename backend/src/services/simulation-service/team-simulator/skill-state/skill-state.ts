@@ -47,6 +47,7 @@ import { MetronomeEffect } from '@src/services/simulation-service/team-simulator
 import { SkillCopyEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/skill-copy/skill-copy-effect.js';
 import { SkillCopyMimicEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/skill-copy/skill-copy-mimic-effect.js';
 import { SkillCopyTransformEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/skill-copy/skill-copy-transform-effect.js';
+import { SkillfulHelpSEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/skillful-help-s/skillful-help-s-effect.js';
 import { TastyChanceSEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/tasty-chance-s/tasty-chance-s-effect.js';
 import { VersatileSEffect } from '@src/services/simulation-service/team-simulator/skill-state/skill-effects/versatile/versatile-effect.js';
 import type { SkillActivation } from '@src/services/simulation-service/team-simulator/skill-state/skill-state-types.js';
@@ -96,6 +97,7 @@ import {
   SkillCopy,
   SkillCopyMimic,
   SkillCopyTransform,
+  SkillfulHelpS,
   TastyChanceS,
   Versatile,
   ZeroAmount
@@ -164,6 +166,7 @@ export class SkillState {
       [SkillCopy, new SkillCopyEffect()],
       [SkillCopyMimic, new SkillCopyMimicEffect()],
       [SkillCopyTransform, new SkillCopyTransformEffect()],
+      [SkillfulHelpS, new SkillfulHelpSEffect()],
       [TastyChanceS, new TastyChanceSEffect()],
       [Versatile, new VersatileSEffect()]
     ]);

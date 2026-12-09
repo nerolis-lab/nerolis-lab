@@ -86,6 +86,7 @@ import {
   IngredientMagnetSPlusPlusle,
   IngredientMagnetSPlusToxtricity,
   Metronome,
+  SkillfulHelpS,
   TastyChanceS
 } from '../mainskill/mainskills';
 
@@ -240,6 +241,25 @@ export const GROWLITHE: Pokemon = createSkillSpecialist({
   skill: ExtraHelpfulS
 });
 
+export const GROWLITHE_HISUIAN: Pokemon = createSkillSpecialist({
+  name: 'GROWLITHE_HISUIAN',
+  pokedexNumber: 58,
+  frequency: toSeconds(1, 13, 20),
+  ingredientPercentage: 14.1,
+  skillPercentage: 4.9,
+  berry: SITRUS,
+  genders: THREE_FOURTHS_MALE,
+  carrySize: 9,
+  previousEvolutions: 0,
+  remainingEvolutions: 1,
+  ingredients: {
+    a: FIERY_HERB,
+    b: TASTY_MUSHROOM,
+    c: WARMING_GINGER
+  },
+  skill: SkillfulHelpS
+});
+
 export const ARCANINE: Pokemon = evolvedPokemon(GROWLITHE, {
   name: 'ARCANINE',
   pokedexNumber: 59,
@@ -247,6 +267,15 @@ export const ARCANINE: Pokemon = evolvedPokemon(GROWLITHE, {
   ingredientPercentage: 13.6,
   skillPercentage: 4.9,
   carrySize: 16
+});
+
+export const ARCANINE_HISUIAN: Pokemon = evolvedPokemon(GROWLITHE_HISUIAN, {
+  name: 'ARCANINE_HISUIAN',
+  pokedexNumber: 59,
+  frequency: toSeconds(0, 43, 20),
+  ingredientPercentage: 13.9,
+  skillPercentage: 5.1,
+  carrySize: 17
 });
 
 export const SLOWPOKE: Pokemon = createSkillSpecialist({
