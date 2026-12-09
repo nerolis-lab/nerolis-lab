@@ -35,6 +35,18 @@
           >
           <v-img src="/images/unit/energy.png" height="20" width="20" alt="energy" title="energy"></v-img>
         </div>
+        <div class="flex-left">
+          <span class="font-weight-light text-body-2 text-no-wrap font-italic text-center mr-1"
+            >x{{ skillHelpsPerProc }}</span
+          >
+          <v-img
+            src="/images/unit/skill_help.png"
+            height="20"
+            width="20"
+            alt="skill activation chances"
+            title="skill activation chances"
+          ></v-img>
+        </div>
       </div>
     </v-col>
 
@@ -42,7 +54,16 @@
       <div class="flex-center">
         <v-img src="/images/unit/energy.png" height="20" width="20" alt="energy" title="energy"></v-img>
         <span class="font-weight-medium text-no-wrap text-center ml-1"> {{ totalEnergy }} total</span>
-        <!-- TODO: Add skill helps info as well. -->
+      </div>
+      <div class="flex-center">
+        <v-img
+          src="/images/unit/skill_help.png"
+          height="20"
+          width="20"
+          alt="skill activation chances"
+          title="skill activation chances"
+        ></v-img>
+        <span class="font-weight-medium text-no-wrap text-center ml-2"> {{ totalSkillHelps }} total skill helps</span>
       </div>
     </v-col>
   </v-row>
