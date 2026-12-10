@@ -132,12 +132,12 @@ Good-Night Ribbons increase a Pokémon's Carry Limit and, if it isn't fully evol
 
 :::details Good-Night Ribbons with Effects
 
-|           Ribbon           | Stat Boosts                                                                                   |
-| :------------------------: | :-------------------------------------------------------------------------------------------- |
-| :ribbon1:<br>**200 hours** | +1 Carry Limit                                                                                |
-| :ribbon2:<br>**500 hours** | +3 Carry Limit<br>One evolution remaining: +5% speed<br>Two evolutions remaining: +11% speed  |
-| :ribbon3:<br>**1k hours**  | +6 Carry Limit<br>One evolution remaining: +5% speed<br>Two evolutions remaining: +11% speed  |
-| :ribbon4:<br>**2k hours**  | +8 Carry Limit<br>One evolution remaining: +12% speed<br>Two evolutions remaining: +25% speed |
+|           Ribbon           | Carry Limit | 1 Evolution Left | 2 Evolutions Left |
+| :------------------------: | :---------: | :--------------: | :---------------: |
+| :ribbon1:<br>**200 hours** |     +1      |        -         |         -         |
+| :ribbon2:<br>**500 hours** |     +3      |    +5% speed     |    +11% speed     |
+| :ribbon3:<br>**1k hours**  |     +6      |    +5% speed     |    +11% speed     |
+| :ribbon4:<br>**2k hours**  |     +8      |    +12% speed    |    +25% speed     |
 
 :::
 
