@@ -76,7 +76,7 @@ In the process of choosing spawns, your DP balance may end up too low for any sl
 
 Pokémon incense, Good Camp Ticket (GCT), and Mythical Pokémon during their event all add additional spawns, on top of your natural ones. Counting these, the maximum number of potential spawns in a single session is 11.
 
-Additional spawns do not deduct from your DP. The sleep style of additional spawns is chosen randomly from those that have a lower DPR than your starting DP, ignoring the unlock rank. Pokémon incense can choose sleep styles that do not naturally spawn on that map.
+Pokémon incense, GCT, and Mythical Pokémon's 1* sleep styles do not deduct from your DP. Mythical Pokémon's higher rarity sleep styles do deduct from your DP. The sleep style of additional spawns is chosen randomly from those that have a lower DPR than your starting DP, ignoring the unlock rank. Pokémon incense can choose sleep styles that do not naturally spawn on that map.
 
 ### Events
 
