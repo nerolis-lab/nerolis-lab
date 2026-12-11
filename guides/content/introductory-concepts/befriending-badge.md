@@ -39,9 +39,9 @@ Silver Badge unlocks a special profile icon that is very similar to the Pokémon
 
 Gold Badge unlocks a gold frame with a badge for the Pokémon's Silver Badge icon.
 
-|            Normal Icon/Frame            |                      Silver Badge Icon                      |                    Gold Badge Frame                     |
-| :-------------------------------------: | :---------------------------------------------------------: | :-----------------------------------------------------: |
-| ![Spheal Icon](./images/spheal-pfp.png) | ![Spheal Silver Badge Icon](./images/spheal-pfp-silver.png) | ![Spheal Gold Badge Icon](./images/spheal-pfp-gold.png) |
+|                          Normal Icon/Frame                          |                                    Silver Badge Icon                                    |                                  Gold Badge Frame                                   |
+| :-----------------------------------------------------------------: | :-------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
+| <img src="./images/spheal-pfp.png" alt="Spheal Icon" width="400" /> | <img src="./images/spheal-pfp-silver.png" alt="Spheal Silver Badge Icon" width="400" /> | <img src="./images/spheal-pfp-gold.png" alt="Spheal Gold Badge Icon" width="400" /> |
 
 ## FL Milestones
 
@@ -74,7 +74,7 @@ HB by itself is not considered as important as BFS. While it is possible to stac
 - Gold Badge takes the Silver Badge improvement a step further, making both BFS and BFS HB much more common. It also takes the trade-off further, leaving no space for non-HB speed sub skills in the first three slots. Unless you are unsatisfied with BFS HB alone, the trade-off is still worthwhile as rolling BFS HB has more than doubled in likelihood. So it is recommended to leave all guaranteed gold sub skills on.
 
 > [!IMPORTANT] Further reading
-> Check out [Berry Specialists > Overview]() to learn why BFS is such an important sub skill for Berry Specialists.
+> Check out [Berry Specialists > Overview](<>) to learn why BFS is such an important sub skill for Berry Specialists.
 
 ### Ingredient Specialists
 
@@ -87,7 +87,7 @@ HB is good in the sense that it is a generally powerful sub skill and speed is a
 - Gold Badge provides no extra benefit and its guaranteed gold sub skill should be turned off.
 
 > [!IMPORTANT] Further reading
-> Check out [BFS on Non-Strength Pokémon]() to learn why BFS is not as detrimental despite filling inventory faster.
+> Check out [BFS on Non-Strength Pokémon](<>) to learn why BFS is not as detrimental despite filling inventory faster.
 
 ### Skill Specialists (Support)
 
@@ -100,14 +100,14 @@ HB is good in the sense that it is a generally powerful sub skill and speed is a
 - Gold Badge provides no extra benefit and its guaranteed gold sub skill should be turned off.
 
 > [!IMPORTANT] Further reading
-> Check out [BFS on Non-Strength Pokémon]() to learn why BFS is not as detrimental despite filling inventory faster.
+> Check out [BFS on Non-Strength Pokémon](<>) to learn why BFS is not as detrimental despite filling inventory faster.
 
 > [!IMPORTANT] Further reading
-> Check out [WHEREVER WE PUT SUGGSTED MIN PROCS]() to learn what suggested minimum procs are for Support Skill Specialists.
+> Check out [WHEREVER WE PUT SUGGSTED MIN PROCS](<>) to learn what suggested minimum procs are for Support Skill Specialists.
 
 ### Skill Specialists (Strength)
 
 Strength Skill Specialists have the same considerations as Berry Specialists as BFS build is a viable, and often better, option for them.
 
 > [!IMPORTANT] Further reading
-> Check out [Strength Skill Specialists]() to learn why BFS build makes sense and how it compares to trigger build.
+> Check out [Strength Skill Specialists](<>) to learn why BFS build makes sense and how it compares to trigger build.
