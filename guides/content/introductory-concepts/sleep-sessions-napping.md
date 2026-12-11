@@ -124,8 +124,8 @@ To understand napping, we need to first understand certain rules.
     - Expert Mode maps at lower Snorlax Strength
     - Expert Mode maps at higher Snorlax Strength if the first sleep session is longer
   - With either a Pokémon incense or GCT, napping will provide more Dream Shards and Research EXP per day than a single session on:
-    - non-Expert Mode maps only at higher Snorlax Strength, with the Strength needed increasing based on how low the first session's Sleep Score is
-    - Expert Mode maps only if the first session Sleep Score is at least 70
+    - non-Expert Mode maps only at higher Snorlax Strength, with the Strength needed increasing the lowe r the first session's Sleep Score
+    - Expert Mode maps only if the first session Sleep Score is longer
   - With both a Pokémon incense and GCT, there is much lower value of napping for Dream Shards and Research EXP, regardless of map or Snorlax Strength, as most if not all of your second sleep session's spawns will have halved rewards.
 - **Candy**
   - Without any non-Mythical additional spawns, napping will provide more candy per day than a single session on:
