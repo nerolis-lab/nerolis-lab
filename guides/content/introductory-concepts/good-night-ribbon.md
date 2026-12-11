@@ -38,7 +38,7 @@ Healers are the Pokémon that most easily get a ribbon because they are almost a
 Not-fully-evolved Pokémon gain additional benefits, alongside the Carry Limit increase, based on the number of remaining evolutions they have available. For example, a Pichu has 2 evolutions remaining, a Pikachu has 1, and a Raichu is fully evolved and does not gain these additional benefits.
 
 > [!NOTE]
-> The benefits provided by ribbons depend on the current evolution stats of a Pokémon, not its evolution status when it first got the ribbon.
+> The benefits provided by ribbons depend on the current evolution status of a Pokémon, not its evolution status when it first got the ribbon.
 
 |           Ribbon           | 1 Evolution Left | 2 Evolutions Left |
 | :------------------------: | :--------------: | :---------------: |
@@ -70,9 +70,9 @@ If you have a favorite Pokémon that is NFE, the ribbon can at least make their 
 
 The 1k ribbon also unlocks a special smiling profile icon in a gold frame with a 1k ribbon on it.
 
-|            Normal Icon/Frame            |                 1k Ribbon Icon/Frame                 |
-| :-------------------------------------: | :--------------------------------------------------: |
-| ![Spheal Icon](./images/spheal-pfp.png) | ![Spheal 1k Ribbon Icon](./images/spheal-pfp-1k.png) |
+|                          Normal Icon/Frame                          |                               1k Ribbon Icon/Frame                               |
+| :-----------------------------------------------------------------: | :------------------------------------------------------------------------------: |
+| <img src="./images/spheal-pfp.png" alt="Spheal Icon" width="400" /> | <img src="./images/spheal-pfp-1k.png" alt="Spheal 1k Ribbon Icon" width="400" /> |
 
 > [!NOTE]
 > Evolving a Pokémon that has a 1k ribbon will unlock the profile icon for its evolution as well. However, getting a 1k ribbon on an evolved Pokémon will not unlock the profile icon for its previous evolutions.
