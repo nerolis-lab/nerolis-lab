@@ -16,6 +16,8 @@ Mythical Pokémon are the only All Specialists. That means:
 
 There are currently two Mythical Pokémon in the game: Darkrai and Mew.
 
+<img src="./images/all-specialty.png" alt="All Specialty" width="400" />
+
 ## When can I see Mythicals?
 
 Mythical Pokémon only appear during their respective events.
