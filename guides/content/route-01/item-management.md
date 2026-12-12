@@ -201,7 +201,7 @@ MSS and SSS availability differs based on whether a players is F2P or Premium Pa
 
 Other sources for seeds:
 
-- Through **Achievements and Sleep Style Goals**, players get 10 MSS (with 6 being late game) and 11 SSS (with 8 being late game).
+- Through **Achievements and Sleep Style Goals**, players get 10 MSS (with 6 being late game) and 11 SSS (with 4 being late game).
 - **Event Shops** during Legendary Research events and New Years will have one MSS purchasable with event currency. These usually occur at least 3 times each year.
 - **Developer Gifts** usually provide at least three MSS each year, two during Anniversary Fest and one during Holiday.
 - **Event Bundles** purchasable with diamonds.
