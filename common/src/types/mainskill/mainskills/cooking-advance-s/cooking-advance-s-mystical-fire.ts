@@ -21,4 +21,4 @@ export const CookingAdvanceSMysticalFire = new (class extends ModifiedMainskill 
       amount: this.leveledAmount(this.tastyAmounts)
     }
   };
-})(true);
+})(false);
