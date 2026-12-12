@@ -1,3 +1,22 @@
+## [2.74.6](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.5...v2.74.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* **frontend:** filter Pokebox search by rolled instance ingredients ([ba9d738](https://github.com/nerolis-lab/nerolis-lab/commit/ba9d7382376ff39d63a73889dc255aebff3b5e1d))
+
+## [2.74.5](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.4...v2.74.5) (2026-11-30)
+
+## [2.74.4](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.3...v2.74.4) (2026-11-30)
+
+## [2.74.3](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.2...v2.74.3) (2026-11-28)
+
+
+### Bug Fixes
+
+* **simulator:** added regression test for target selection ([3354188](https://github.com/nerolis-lab/nerolis-lab/commit/3354188e8c07a072bc45c6e6d8b0748d74d23f7b))
+* **simulator:** fixed extra helpful distribution ([c06ba64](https://github.com/nerolis-lab/nerolis-lab/commit/c06ba642ff6dd77971338687ff722b1151267b42))
+
 ## [2.74.2](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.1...v2.74.2) (2026-11-22)
 
 

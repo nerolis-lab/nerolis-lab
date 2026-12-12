@@ -282,10 +282,10 @@ export class TeamSimulator {
       })
       .sort((a, b) => a.randVal - b.randVal)
       .map((member) => member.member);
-    const sortedMembers = shuffledMembers.sort((a, b) => a.energy - b.energy);
+    const sortedMembers = [...shuffledMembers].sort((a, b) => a.energy - b.energy);
 
     const useLowestMembers = chanceToTargetLowestMembers !== undefined && this.rng() < chanceToTargetLowestMembers;
-    return (useLowestMembers ? shuffledMembers : sortedMembers).slice(0, numMonsTargeted ?? 5);
+    return (useLowestMembers ? sortedMembers : shuffledMembers).slice(0, numMonsTargeted ?? 5);
   }
 
   private processTeamHelpActivation(activation: UnitActivation, invoker: MemberState, membersHelped: MemberState[]) {
