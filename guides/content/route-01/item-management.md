@@ -188,7 +188,7 @@ The event list is not exhaustive, there are multiple events with smaller (1.5x) 
 
 ### How Seeds Work
 
-Main Skill Seeds (MSS) increase the main skill level of a Pokémon by 1. Each Main Skill has a maximum level, MSS will not increase the level beyond this.
+Main Skill Seeds (MSS) increase the main skill level of a Pokémon by 1. Each main skill has a maximum level, MSS will not increase the level beyond this.
 
 Sub Skill Seeds (SSS) upgrade a random unlocked eligible sub skill. Eligible sub skills are ones with an existing immediate upgrade (S→M and M→L) that is not already in another sub skill slot. Currently, the only S sub skill _without_ an upgrade is Berry Finding S and the only M sub skill _with_ an upgrade is Inventory Up M.
 
@@ -210,7 +210,7 @@ SSS are an extremely limited resource for F2P players! Bundles are the only real
 
 ### MSS Strategies
 
-Skill Specialists need 3-7 MSS to max their Main Skill level, keeping in mind that evolution increases Main Skill level by one. Do **NOT** use MSS on non-Skill Specialists in the early game.
+Skill Specialists need 3-7 MSS to max their main skill level, keeping in mind that evolution increases main skill level by one. Do **NOT** use MSS on non-Skill Specialists in the early game.
 
 > [!IMPORTANT] Further reading
 > Check out [Meta Skill Specialists](../pokemon-evaluation/meta-skill-specialists) to learn about Skill Specialist priorities.
