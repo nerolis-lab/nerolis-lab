@@ -27,6 +27,15 @@ Excluding Developer Gifts, which often contain Sleep Points, F2P players earn **
 
 **Premium Pass** players also get **1,000 Sleep Points** as a gift once per month.
 
+### Developer Gifts
+
+- **January** has a New Year gift of Sleep Points equal to the year and 1,000 Sleep Points for the Half Anniversary.
+- **July** has daily gifts of 150 Sleep Points during the Anniversary Prelude event and 2,000 Sleep Points on July 20 for the anniversary.
+- **November** has a gift of 1,121 Sleep Points on November 21 for Eevee Day.
+- **December** has a gift of 1,225 Sleep Points on December 25 for Christmas.
+
+In addition to this, there are gifts for surveys, bug fixes, download milestones, future feature announcements, and other such things.
+
 ## Optimal Sleep Point Usage
 
 > [!NOTE]
