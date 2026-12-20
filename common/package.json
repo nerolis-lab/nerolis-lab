@@ -23,13 +23,13 @@
     "type-watch": "bun x tsc --noEmit --watch"
   },
   "devDependencies": {
-    "@rollup/plugin-node-resolve": "^16.0.3",
-    "@rollup/plugin-typescript": "^12.3.1",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-typescript": "^12.4.0",
     "@types/node": "^24.13.3",
     "@types/uuid": "~11.0.0",
     "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "rollup": "^4.69.3",
     "typescript": "^6.0.3",
     "vimic": "^1.2.4",
