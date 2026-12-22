@@ -48,6 +48,7 @@ import {
   PURE_OIL,
   ROUSING_COFFEE,
   SLOWPOKE_TAIL,
+  SNACKABLE_NUTS,
   SNOOZY_TOMATO,
   SOFT_POTATO,
   SOOTHING_CACAO,
@@ -1074,6 +1075,25 @@ export const RIOLU: Pokemon = createSkillSpecialist({
   skill: DreamShardMagnetS
 });
 
+export const RIOLU_HOLIDAY: Pokemon = createSkillSpecialist({
+  name: 'RIOLU_HOLIDAY',
+  pokedexNumber: 447,
+  frequency: toSeconds(0, 48, 20),
+  ingredientPercentage: 25.8,
+  skillPercentage: 4.5,
+  berry: CHERI,
+  genders: SEVEN_EIGHTHS_MALE,
+  carrySize: 18,
+  previousEvolutions: 0,
+  remainingEvolutions: 0,
+  ingredients: {
+    a: SNACKABLE_NUTS,
+    b: SOFT_POTATO,
+    c: FANCY_EGG
+  },
+  skill: SkillfulHelpS
+});
+
 export const LUCARIO: Pokemon = evolvedPokemon(RIOLU, {
   name: 'LUCARIO',
   pokedexNumber: 448,
@@ -1363,6 +1383,34 @@ export const TOXTRICITY_LOW_KEY: Pokemon = evolvedPokemon(TOXEL, {
   skillPercentage: 6.4,
   carrySize: 18,
   skill: CookingPowerUpSMinus
+});
+
+export const SNOM: Pokemon = createSkillSpecialist({
+  name: 'SNOM',
+  pokedexNumber: 872,
+  frequency: toSeconds(1, 36, 40),
+  ingredientPercentage: 15.4,
+  skillPercentage: 4.6,
+  berry: RAWST,
+  genders: BALANCED_GENDER,
+  carrySize: 8,
+  previousEvolutions: 0,
+  remainingEvolutions: 1,
+  ingredients: {
+    a: ROUSING_COFFEE,
+    b: SNACKABLE_NUTS,
+    c: HONEY
+  },
+  skill: EnergyForEveryoneS
+});
+
+export const FROSMOTH: Pokemon = evolvedPokemon(SNOM, {
+  name: 'FROSMOTH',
+  pokedexNumber: 873,
+  frequency: toSeconds(0, 51, 40),
+  ingredientPercentage: 17.6,
+  skillPercentage: 5.1,
+  carrySize: 16
 });
 
 export const PAWMI: Pokemon = createSkillSpecialist({

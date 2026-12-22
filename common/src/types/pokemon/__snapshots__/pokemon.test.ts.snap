@@ -13098,6 +13098,122 @@ exports[`COMPLETE_POKEDEX > shall not change FOONGUS unexpectedly 1`] = `
 }
 `;
 
+exports[`COMPLETE_POKEDEX > shall not change FROSMOTH unexpectedly 1`] = `
+{
+  "berry": {
+    "name": "RAWST",
+    "type": "ice",
+    "value": 32,
+  },
+  "carrySize": 16,
+  "displayName": "Frosmoth",
+  "evolvesFrom": "SNOM",
+  "evolvesInto": [],
+  "frequency": 3100,
+  "genders": {
+    "female": 0.5,
+    "male": 0.5,
+  },
+  "ingredient0": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "longName": "Rousing Coffee",
+        "name": "Coffee",
+        "taxedValue": 68.4,
+        "value": 153,
+      },
+    },
+  ],
+  "ingredient30": [
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Rousing Coffee",
+        "name": "Coffee",
+        "taxedValue": 68.4,
+        "value": 153,
+      },
+    },
+    {
+      "amount": 3,
+      "ingredient": {
+        "longName": "Snackable Nuts",
+        "name": "Nut",
+        "taxedValue": 36.7,
+        "value": 112,
+      },
+    },
+  ],
+  "ingredient60": [
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Rousing Coffee",
+        "name": "Coffee",
+        "taxedValue": 68.4,
+        "value": 153,
+      },
+    },
+    {
+      "amount": 5,
+      "ingredient": {
+        "longName": "Snackable Nuts",
+        "name": "Nut",
+        "taxedValue": 36.7,
+        "value": 112,
+      },
+    },
+    {
+      "amount": 5,
+      "ingredient": {
+        "longName": "Honey",
+        "name": "Honey",
+        "taxedValue": 29.8,
+        "value": 101,
+      },
+    },
+  ],
+  "ingredientPercentage": 17.6,
+  "name": "FROSMOTH",
+  "pityProcThreshold": 46,
+  "pokedexNumber": 873,
+  "previousEvolutions": 1,
+  "remainingEvolutions": 0,
+  "shinyLocked": undefined,
+  "skill": {
+    "RP": [
+      1120,
+      1593,
+      2197,
+      3033,
+      4187,
+      5785,
+    ],
+    "activations": {
+      "energy": {
+        "amount": [Function],
+        "unit": "energy",
+      },
+    },
+    "description": [Function],
+    "energyAmounts": [
+      5,
+      7,
+      9,
+      11.4,
+      15,
+      18.1,
+    ],
+    "frontendComponentName": undefined,
+    "image": "energy",
+    "name": "Energy For Everyone S",
+  },
+  "skillPercentage": 5.1,
+  "specialty": "skill",
+}
+`;
+
 exports[`COMPLETE_POKEDEX > shall not change FUECOCO unexpectedly 1`] = `
 {
   "berry": {
@@ -27537,6 +27653,140 @@ exports[`COMPLETE_POKEDEX > shall not change RIOLU unexpectedly 1`] = `
 }
 `;
 
+exports[`COMPLETE_POKEDEX > shall not change RIOLU_HOLIDAY unexpectedly 1`] = `
+{
+  "berry": {
+    "name": "CHERI",
+    "type": "fighting",
+    "value": 27,
+  },
+  "carrySize": 18,
+  "displayName": "Riolu (Holiday)",
+  "evolvesFrom": undefined,
+  "evolvesInto": [],
+  "frequency": 2900,
+  "genders": {
+    "female": 0.125,
+    "male": 0.875,
+  },
+  "ingredient0": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "longName": "Snackable Nuts",
+        "name": "Nut",
+        "taxedValue": 36.7,
+        "value": 112,
+      },
+    },
+  ],
+  "ingredient30": [
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Snackable Nuts",
+        "name": "Nut",
+        "taxedValue": 36.7,
+        "value": 112,
+      },
+    },
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Soft Potato",
+        "name": "Potato",
+        "taxedValue": 45,
+        "value": 124,
+      },
+    },
+  ],
+  "ingredient60": [
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Snackable Nuts",
+        "name": "Nut",
+        "taxedValue": 36.7,
+        "value": 112,
+      },
+    },
+    {
+      "amount": 3,
+      "ingredient": {
+        "longName": "Soft Potato",
+        "name": "Potato",
+        "taxedValue": 45,
+        "value": 124,
+      },
+    },
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Fancy Egg",
+        "name": "Egg",
+        "taxedValue": 38.7,
+        "value": 115,
+      },
+    },
+  ],
+  "ingredientPercentage": 25.8,
+  "name": "RIOLU_HOLIDAY",
+  "pityProcThreshold": 49,
+  "pokedexNumber": 447,
+  "previousEvolutions": 0,
+  "remainingEvolutions": 0,
+  "skill": {
+    "RP": [
+      880,
+      1251,
+      1726,
+      2383,
+      3290,
+      4546,
+      5843,
+    ],
+    "activations": {
+      "helps": {
+        "amount": [Function],
+        "unit": "helps",
+      },
+      "skillHelps": {
+        "amount": [Function],
+        "unit": "skill helps",
+      },
+    },
+    "description": [Function],
+    "frontendComponentName": undefined,
+    "helpAmounts": [
+      3,
+      3,
+      4,
+      4,
+      5,
+      6,
+      7,
+    ],
+    "image": "skillfulhelp",
+    "name": "Skillful Help S",
+    "skillHelpAmounts": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+    ],
+    "targeting": {
+      "chanceToTargetLowestMembers": 0,
+      "numMonsTargeted": 1,
+    },
+  },
+  "skillPercentage": 4.5,
+  "specialty": "skill",
+}
+`;
+
 exports[`COMPLETE_POKEDEX > shall not change RUFFLET unexpectedly 1`] = `
 {
   "berry": {
@@ -29772,6 +30022,123 @@ exports[`COMPLETE_POKEDEX > shall not change SNEASEL unexpectedly 1`] = `
   },
   "skillPercentage": 1.9,
   "specialty": "berry",
+}
+`;
+
+exports[`COMPLETE_POKEDEX > shall not change SNOM unexpectedly 1`] = `
+{
+  "berry": {
+    "name": "RAWST",
+    "type": "ice",
+    "value": 32,
+  },
+  "carrySize": 8,
+  "displayName": "Snom",
+  "evolvesFrom": undefined,
+  "evolvesInto": [
+    "FROSMOTH",
+  ],
+  "frequency": 5800,
+  "genders": {
+    "female": 0.5,
+    "male": 0.5,
+  },
+  "ingredient0": [
+    {
+      "amount": 1,
+      "ingredient": {
+        "longName": "Rousing Coffee",
+        "name": "Coffee",
+        "taxedValue": 68.4,
+        "value": 153,
+      },
+    },
+  ],
+  "ingredient30": [
+    {
+      "amount": 2,
+      "ingredient": {
+        "longName": "Rousing Coffee",
+        "name": "Coffee",
+        "taxedValue": 68.4,
+        "value": 153,
+      },
+    },
+    {
+      "amount": 3,
+      "ingredient": {
+        "longName": "Snackable Nuts",
+        "name": "Nut",
+        "taxedValue": 36.7,
+        "value": 112,
+      },
+    },
+  ],
+  "ingredient60": [
+    {
+      "amount": 4,
+      "ingredient": {
+        "longName": "Rousing Coffee",
+        "name": "Coffee",
+        "taxedValue": 68.4,
+        "value": 153,
+      },
+    },
+    {
+      "amount": 5,
+      "ingredient": {
+        "longName": "Snackable Nuts",
+        "name": "Nut",
+        "taxedValue": 36.7,
+        "value": 112,
+      },
+    },
+    {
+      "amount": 5,
+      "ingredient": {
+        "longName": "Honey",
+        "name": "Honey",
+        "taxedValue": 29.8,
+        "value": 101,
+      },
+    },
+  ],
+  "ingredientPercentage": 15.4,
+  "name": "SNOM",
+  "pityProcThreshold": 24,
+  "pokedexNumber": 872,
+  "previousEvolutions": 0,
+  "remainingEvolutions": 1,
+  "skill": {
+    "RP": [
+      1120,
+      1593,
+      2197,
+      3033,
+      4187,
+      5785,
+    ],
+    "activations": {
+      "energy": {
+        "amount": [Function],
+        "unit": "energy",
+      },
+    },
+    "description": [Function],
+    "energyAmounts": [
+      5,
+      7,
+      9,
+      11.4,
+      15,
+      18.1,
+    ],
+    "frontendComponentName": undefined,
+    "image": "energy",
+    "name": "Energy For Everyone S",
+  },
+  "skillPercentage": 4.6,
+  "specialty": "skill",
 }
 `;
 
