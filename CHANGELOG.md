@@ -1,3 +1,15 @@
+# [2.76.0](https://github.com/nerolis-lab/nerolis-lab/compare/v2.75.0...v2.76.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* skillful help details page ([7c51260](https://github.com/nerolis-lab/nerolis-lab/commit/7c5126006feb7ae8969d1a45a2dbc4a32158f395))
+
+
+### Features
+
+* add Snom and Holiday Riolu ([0a1c9f2](https://github.com/nerolis-lab/nerolis-lab/commit/0a1c9f27d603f6b5a66a445884e48d275f6bb08e))
+
 # [2.75.0](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.7...v2.75.0) (2026-12-25)
 
 
