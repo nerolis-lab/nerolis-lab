@@ -37,7 +37,7 @@
         </div>
         <div class="flex-left">
           <span class="font-weight-light text-body-2 text-no-wrap font-italic text-center mr-1"
-            >+{{ skillHelpsPerProc }}%</span
+            >+{{ skillHelpsPerProc }}</span
           >
           <v-img
             src="/images/unit/skill_help.png"
@@ -104,12 +104,12 @@ export default defineComponent({
     },
     totalHelps() {
       return compactNumber(
-        this.memberWithProduction.production.skillValue['helps'].amountToTeam * this.timeWindowFactor
+        (this.memberWithProduction.production.skillValue['helps']?.amountToTeam ?? 0) * this.timeWindowFactor
       )
     },
     totalSkillHelps() {
       return compactNumber(
-        this.memberWithProduction.production.skillValue['skill helps'].amountToTeam * this.timeWindowFactor
+        (this.memberWithProduction.production.skillValue['skill helps']?.amountToTeam ?? 0) * this.timeWindowFactor
       )
     },
     timeWindowFactor() {
