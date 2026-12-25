@@ -1,3 +1,10 @@
+# [2.75.0](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.7...v2.75.0) (2026-12-25)
+
+
+### Features
+
+* add Hisuian Growlithe ([3ffd23b](https://github.com/nerolis-lab/nerolis-lab/commit/3ffd23b8fe9a907d4f2d5836cff46df3d16629ed))
+
 ## [2.74.7](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.6...v2.74.7) (2026-12-25)
 
 ## [2.74.6](https://github.com/nerolis-lab/nerolis-lab/compare/v2.74.5...v2.74.6) (2026-11-30)
