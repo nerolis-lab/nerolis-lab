@@ -65,7 +65,7 @@ Out of 8 possible Pokémon, there is/are:
 
 Despite there being only 2 good options in the entire pool, it seems that the likelihood of seeing at least one of these each reroll is actually quite high. Additionally, Strength Skill Specialists have the most flexibility when it comes to acceptable builds and provide a stronger start than Berry Specialists.
 
-However, Strength Skill Specialists require 3-4 of an item called Main Skill Seed. Without getting too much into the details, Main Skill Seeds are not a limited resource but they are a rather scarce one. Using Main Skill Seeds on a good Strength Skill Specialist at the start of the game is a great investment but it will delay some of your later important uses for them by a few months, especially if you aren't planning on spending money on the game.
+However, Strength Skill Specialists require 3-4 of an item called Main Skill Seed. Main Skill Seeds are not a limited resource but they are a rather scarce one. Using Main Skill Seeds on a good Strength Skill Specialist at the start of the game is a great investment but it will delay some of your later important uses for them by a few months, especially if you aren't planning on spending money on the game.
 
 ### Slumbering
 
