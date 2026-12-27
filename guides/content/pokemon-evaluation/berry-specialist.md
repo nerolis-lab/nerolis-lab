@@ -11,7 +11,7 @@ Berry Specialists find 2 berries per berry help at baseline, making them natural
 
 <img src="./images/berry-specialty.png" alt="Berry Specialty" width="400" />
 
-Berry Specialists are much easier to hunt and use than Ingredient Specialists. They do not need a specific ingredient list and Bronze [Befriending Badge](../introductory-concepts/befriending-badge/) makes getting a good roll significantly easier as well. Once you get a good one, you can immediately start using it, unlike Ingredient Specialists which require the right combination of Pokémon to be useful. Because berry strength increases with each level, Berry Specialists get stronger over time. When a berry is favored, its strength is doubled, which doubles the berry strength production of Berry Specialists with that berry. Most maps have set favored berries, so associated Berry Specialists will always have their berry strength production doubled.
+Berry Specialists are much easier to hunt and use than Ingredient Specialists. They do not need a specific ingredient list and Bronze [Befriending Badge](../introductory-concepts/befriending-badge/) makes getting a good roll significantly easier as well. Once you get a good one, you can immediately start using it, unlike Ingredient Specialists which require the right combination of Pokémon to be useful. Because berry strength increases with each level, Berry Specialists get stronger over time. When a berry is favored, its strength is doubled, which doubles the berry strength production of Pokémon with that berry. Most maps have set favored berries, so associated Berry Specialists will always have their berry strength production doubled.
 
 However, the strength output of higher level cooking far exceeds anything Berry Specialists can output on their own. The trade-off is that the right combination of Ingredient Specialists is required, alongside certain Skill Specialists.
 
@@ -69,7 +69,7 @@ Helping speed modifiers increase the frequency of helps, thereby increasing berr
 | ▲▲ Speed of help nature (+SoH) |     10%     |      ~11.1%      |
 |     Helping Speed M (HSM)      |     14%     |      ~16.3%      |
 
-Though HB gives the weakest speed boost, it is actually considered the second most powerful sub skill available to Berry Specialists because it provides the entire team with its speed boost.
+Though HB gives the weakest speed boost, it is actually considered the second most powerful sub skill available to Berry Specialists because it provides the entire team with a 5% speed boost, totaling 25%.
 
 While none of the speed modifiers individually provide nearly as much of a production boost as BFS, combinations of 3 speeds can approach that boost and all 4 speeds can slightly exceed it. However, using all 4 speed stats to approximate BFS leaves very little room for further improvement while also hitting the sub skill speed cap with fewer team HBs, limiting the practical usage of this setup.
 
@@ -93,12 +93,6 @@ However, the production difference eventually disappears. This is because +EXP c
 
 Overall, due to the length of time that it takes for a Pokémon to hit the level cap and the fact that the level cap continues to rise, +EXP is considered similar to +SoH.
 
-#### Skill Trigger and Skill Level Up
-
-Skill triggers do **NOT** improve the production of Berry Specialists. However, on Berry Specialists that have good stats (the ones above) as well as a useful main skill, triggers are a nice bonus.
-
-In a similar vein, Skill Level Up is a nice bonus for good Berry Specialists with useful main skills. Ideally, you want to max the main skill level of all good Pokémon with useful main skills. However, due to the scarcity of Main Skill Seeds (MSS), maxing the main skill level of non-Skill Specialists is a very late game consideration. Skill Level Up helps in this regard as it will allow you to partially level, or in some cases nearly max, the main skill level without needing to spend MSS.
-
 ### Neutral Stats
 
 #### Ingredient Finder
@@ -107,7 +101,7 @@ There is a common misconception that increased ingredient finding chance is a ne
 
 Arbok is the relevant Berry Specialist with the highest ingredient rate and therefore the greatest increase by Ingredient Finder M (IFM). With IFM, its hourly berry strength production decreases by ~13% and it takes 1 help (which is usually a berry help anyway) longer to reach its Carry Limit. However, the decreased production only amounts to a few berries lost before Arbok begins Sneaky Snacking. After that, the effect of IFM is entirely neutralized.
 
-Additionally, supplemental ingredient production by non-Ingredient Specialists becomes a very relevant source of ingredients in later game cooking. It can speed up cooking rotations or sometimes entirely remove the need to run an Ingredient Specialist for a particular ingredient. In these cases, the slight increase to ingredient production actually works to your advantage.
+Additionally, supplemental ingredient production by non-Ingredient Specialists becomes a very relevant source of ingredients in later game cooking. It can speed up cooking rotations or sometimes entirely remove the need to run an Ingredient Specialist for a particular ingredient. Also, while ingredients used as filler or weak recipes are often weaker than berries, those used in late game recipes can outscale berries thanks to the higher recipe bonus. In these cases, the slight increase to ingredient production actually works to your advantage.
 
 #### Inventory Up
 
@@ -129,7 +123,11 @@ Before hitting the level cap, the production of both natures is within ~5% of ne
 
 While Berry Specialists can get more value out of these than other specialties because they are often left in the team overnight, these sub skills do not improve production or evaluation.
 
-#### -MSC
+#### Skill Trigger and Skill Level Up
+
+Skill triggers do **NOT** improve the production of Berry Specialists. However, on Berry Specialists that have good stats (the ones above) as well as a useful main skill, triggers are a nice bonus.
+
+In a similar vein, Skill Level Up is a nice bonus for good Berry Specialists with useful main skills. Ideally, you want to max the main skill level of all good Pokémon with useful main skills. However, due to the scarcity of Main Skill Seeds (MSS), maxing the main skill level of non-Skill Specialists is a very late game consideration. Skill Level Up helps in this regard as it will allow you to partially level, or in some cases nearly max, the main skill level without needing to spend MSS.
 
 ▼▼ Main skill chance nature (-MSC) on a Berry Specialist with a good main skill is inconvenient but does not hurt its evaluation.
 
