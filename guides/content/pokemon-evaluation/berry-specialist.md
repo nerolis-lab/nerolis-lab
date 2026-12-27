@@ -101,7 +101,7 @@ There is a common misconception that increased ingredient finding chance is a ne
 
 Arbok is the relevant Berry Specialist with the highest ingredient rate and therefore the greatest increase by Ingredient Finder M (IFM). With IFM, its hourly berry strength production decreases by ~13% and it takes 1 help (which is usually a berry help anyway) longer to reach its Carry Limit. However, the decreased production only amounts to a few berries lost before Arbok begins Sneaky Snacking. After that, the effect of IFM is entirely neutralized.
 
-Additionally, supplemental ingredient production by non-Ingredient Specialists becomes a very relevant source of ingredients in later game cooking. It can speed up cooking rotations or sometimes entirely remove the need to run an Ingredient Specialist for a particular ingredient. Also, while ingredients used as filler or weak recipes are often weaker than berries, those used in late game recipes can outscale berries thanks to the higher recipe bonus. In these cases, the slight increase to ingredient production actually works to your advantage.
+Additionally, supplemental ingredient production by non-Ingredient Specialists becomes a very relevant source of ingredients in later game cooking. It can speed up cooking rotations or sometimes entirely remove the need to run an Ingredient Specialist for a particular ingredient. Also, while ingredients used as filler or in weak recipes often provide less strength than berries, those used in late game recipes can outscale berries thanks to the higher recipe bonus. In these cases, the slight increase to ingredient production actually works to your advantage.
 
 #### Inventory Up
 
