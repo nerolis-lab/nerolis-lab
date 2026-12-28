@@ -447,7 +447,8 @@ export const DRATINI: Pokemon = createIngredientSpecialist({
     b: GREENGRASS_CORN,
     c: PURE_OIL
   },
-  skill: ChargeEnergyS
+  skill: ChargeEnergyS,
+  expCurve: 'pseudo'
 });
 
 export const DRAGONAIR: Pokemon = evolvedPokemon(DRATINI, {
@@ -559,7 +560,8 @@ export const LARVITAR: Pokemon = createIngredientSpecialist({
     b: GREENGRASS_SOYBEANS,
     c: BEAN_SAUSAGE
   },
-  skill: ChargeEnergyS
+  skill: ChargeEnergyS,
+  expCurve: 'pseudo'
 });
 
 export const PUPITAR: Pokemon = evolvedPokemon(LARVITAR, {

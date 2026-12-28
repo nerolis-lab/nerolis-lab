@@ -3,7 +3,7 @@ import type { Berry } from '../../types/berry';
 import type { GenderRatio } from '../../types/gender';
 import type { Ingredient, IngredientSet } from '../../types/ingredient';
 import type { Mainskill } from '../../types/mainskill';
-import type { Pokemon, PokemonSpecialty } from '../../types/pokemon';
+import type { ExpCurve, Pokemon, PokemonSpecialty } from '../../types/pokemon';
 import { calculatePityProcThreshold, matchesSpecialty } from '../stat-utils/stat-utils';
 import { evolvesFrom, evolvesInto } from './evolution-utils';
 
@@ -36,6 +36,7 @@ function createPokemon(params: {
   ingredients: IngredientSpecification;
   skill: Mainskill;
   shinyLocked?: boolean;
+  expCurve?: ExpCurve;
 }): Pokemon {
   const { ingredients, ...otherParams } = params;
   const { name, specialty, frequency } = otherParams;
@@ -67,6 +68,7 @@ export function createAllSpecialist(params: {
   ingredients: IngredientSpecification;
   skill: Mainskill;
   shinyLocked?: boolean;
+  expCurve?: ExpCurve;
 }): Pokemon {
   return createPokemon({
     ...params,
@@ -88,6 +90,7 @@ export function createBerrySpecialist(params: {
   ingredients: IngredientSpecification;
   skill: Mainskill;
   shinyLocked?: boolean;
+  expCurve?: ExpCurve;
 }): Pokemon {
   return createPokemon({
     ...params,
@@ -109,6 +112,7 @@ export function createIngredientSpecialist(params: {
   ingredients: IngredientSpecification;
   skill: Mainskill;
   shinyLocked?: boolean;
+  expCurve?: ExpCurve;
 }): Pokemon {
   return createPokemon({
     ...params,
@@ -130,6 +134,7 @@ export function createSkillSpecialist(params: {
   ingredients: IngredientSpecification;
   skill: Mainskill;
   shinyLocked?: boolean;
+  expCurve?: ExpCurve;
 }): Pokemon {
   return createPokemon({
     ...params,
