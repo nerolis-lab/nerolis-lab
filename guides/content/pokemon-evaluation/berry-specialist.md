@@ -28,7 +28,7 @@ Though berry strength production is the main thing to look at when comparing Ber
 
 - **Cost**
   - **Friendship Level (FL)** - Building FL to reach Bronze Befriending Badge is an important part of what makes hunting Berry Specialists easier. Higher pip Base stage Pokémon often requiring more biscuits and more than one encounter to catch, making it harder to build FL, while also being less common spawns.
-  - **[Good-Night Ribbon](../introductory-concepts/good-night-ribbon)** - Getting a 2k ribbon requires a massive investment of time and sleep EXP. If a Pokémon with a 2k ribbon is not significantly stronger than its cheaper alternative or is not strong in general, it may not be worth the investment.
+  - **[Good-Night Ribbon](../introductory-concepts/good-night-ribbon)** - Getting a 2k ribbon requires a massive investment of time and sleep EXP. If a not-fully-evolved Pokémon with a 2k ribbon is not significantly stronger than its cheaper alternative or is not strong in general, it may not be worth the investment.
   - **Opportunity Cost** - Because Berry Specialists prefer being the highest level possible, sharing candy with another species, as is the case for regional forms, may make the one with stronger alternatives less preferable, even if it is still strong overall.
 - **Main Skills** - Whether it be through direct strength production or other utility, useful main skills can boost the preferability of certain Berry Specialists, despite their comparatively lower berry strength production. Examples of useful main skills to consider include:
   - Cooking assistance: Tasty Chance S, Cooking Power-Up S
@@ -42,6 +42,11 @@ Though berry strength production is the main thing to look at when comparing Ber
 Pokémon are grouped by the map their berry is favored and are ordered by decreasing non-Sneaky Snacking berry strength production within each map. Keep in mind that Pokémon with less strength production may have a strong skill to compensate.
 
 If a Pokémon is not included here, it is probably not worth hunting. If you caught a Pokémon not included here and it has great stats, it is probably worth running.
+
+> [!IMPORTANT] Avoid catching evolved Berry Specialists!
+> Building FL is a crucial part of the Berry Specialist hunt and it is harder to do that with evolved Pokémon.
+>
+> Check out [Item Management > Feeding Evolved Pokémon](../../resource-management/item-management#feeding-evolved-pokemon) to learn more about when to consider feeding evolved Pokémon.
 
 ![PLACEHOLDER](./images/BerryHunt.png)
 
@@ -71,7 +76,7 @@ Helping speed modifiers increase the frequency of helps, thereby increasing berr
 
 Though HB gives the weakest speed boost, it is actually considered the second most powerful sub skill available to Berry Specialists because it provides the entire team with a 5% speed boost, totaling 25%.
 
-While none of the speed modifiers individually provide nearly as much of a production boost as BFS, combinations of 3 speeds can approach that boost and all 4 speeds can slightly exceed it. However, using all 4 speed stats to approximate BFS leaves very little room for further improvement while also hitting the sub skill speed cap with fewer team HBs, limiting the practical usage of this setup.
+While none of the speed modifiers individually provide nearly as much of a production boost as BFS, combinations of 3 speeds can approach that boost and all 4 speeds can slightly exceed it. However, using all 4 speed stats to approximate BFS leaves very little room for further improvement. It also hits the sub skill speed cap with fewer team HBs, unlike BFS, which does not interact with the speed cap. These factors limit the practical usage of this setup.
 
 | HB  | HSS | +SoH | HSM | Speed Boost | Production Boost |
 | :-: | :-: | :--: | :-: | :---------: | :--------------: |
@@ -91,7 +96,7 @@ Berry strength increases with each level so a Pokémon that levels faster than a
 
 However, the production difference eventually disappears. This is because +EXP causes a Pokémon to hit the level cap (lv. 70 in this case) ~4 levels before one with a neutral nature. Once that happens, the neutral natured one slowly closes the level gap, removing the advantage gained by +EXP.
 
-Overall, due to the length of time that it takes for a Pokémon to hit the level cap and the fact that the level cap continues to rise, +EXP is considered similar to +SoH.
+Overall, it does not provide a "true" production boost the way that +SoH does but it collapses the leveling time scale so, due to the length of time that it takes for a Pokémon to hit the level cap and the fact that the level cap continues to rise, +EXP is considered similar to +SoH.
 
 ### Neutral Stats
 
@@ -158,7 +163,7 @@ The level gap due to -EXP usually ends up being 3-4 levels. If we compare a Berr
 
 The production difference eventually disappears because a neutral nature Pokémon will hit the level cap (lv. 70 in this case) ~4 levels before one with -EXP. Once that happens, the -EXP one slowly closes the level gap, removing its disadvantage.
 
-Overall, due to the length of time that it takes for a Pokémon to hit the level cap and the fact that the level cap continues to rise, -EXP is considered similar, if not worse than, -SoH.
+Overall, it does not provide a "true" production decrease the way that -SoH does but it does draw out the leveling time scale so, due to the length of time that it takes for a Pokémon to hit the level cap and the fact that the level cap continues to rise, -EXP is considered similar, if not worse than, -SoH.
 
 ## "Is this good enough?"
 
