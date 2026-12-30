@@ -63,7 +63,7 @@ Out of 8 possible Pokémon, there is/are:
 - 2 good Strength Skill Specialists - :eevee: Eevee (as Espeon) and :mareep: Mareep
 - 1 good Support Skill Specialist - :eevee: Eevee (as Vaporeon)
 
-Despite there being only 2 good options in the entire pool, it seems that the likelihood of seeing at least one of these each reroll is actually quite high. Additionally, Strength Skill Specialists have the most flexibility when it comes to acceptable builds and provide a stronger start than Berry Specialists.
+Despite there being only 2 good options in the entire pool, it seems that the likelihood of seeing at least one of these each reroll is actually quite high. Additionally, Strength Skill Specialists have the most flexibility when it comes to acceptable builds, provide a stronger start than Berry Specialists, and frontload most of their power quickly, not being as dependent on leveling for their power.
 
 However, Strength Skill Specialists require 3-4 of an item called Main Skill Seed. Main Skill Seeds are not a limited resource but they are a rather scarce one. Using Main Skill Seeds on a good Strength Skill Specialist at the start of the game is a great investment but it will delay some of your later important uses for them by a few months, especially if you aren't planning on spending money on the game.
 
@@ -75,7 +75,7 @@ Out of 13 possible Pokemon, there is/are:
 - 2 good Ingredient Specialists: :geodude: Geodude and :larvitar: Larvitar
 - 1 good Support Skill Specialist: :magnemite: Magnemite
 
-The likelihood of seeing a good Berry Specialist in Slumbering appears to be lower than the likelihood of seeing a good Strength Skill Specialist in Snoozing. Additionally, good Berry Specialists will not provide as strong of a start as good Strength Skill Specialists.
+The likelihood of seeing a good Berry Specialist in Slumbering appears to be lower than the likelihood of seeing a good Strength Skill Specialist in Snoozing. Additionally, good Berry Specialists will not provide as strong of a start as good Strength Skill Specialists because Berry Specialists require leveling, which takes time.
 
 However, the rate of appearance is still good and there is no Main Skill Seed considerations as Berry Specialists do not need them. There are also good Ingredient Specialists, which can be a factor in committing to an account.
 
